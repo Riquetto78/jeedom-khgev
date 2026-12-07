@@ -19,13 +19,16 @@
         <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
       </div>
       <div><strong>#batteryChargeHV#%</strong> (#batteryRemainKwh# kWh) · SoH #batterySoH#%</div>
+      <div style="font-size:11px;margin-top:2px;opacity:0.9;">
+        <i class="fas fa-bolt"></i> #realTimePowerKw# kW · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">#estimatedCurrentChargeDuration# min</span>
+      </div>
     </div>
 
     <div class="khgev-metrics">
       <div class="khgev-metric"><span class="lbl">Autonomie EV</span><span class="val">#rangeEV# km</span></div>
       <div class="khgev-metric"><span class="lbl">Odomètre</span><span class="val">#odometer# km</span></div>
       <div class="khgev-metric"><span class="lbl">Conso moy. 30j</span><span class="val">#powerConsumption30d# kWh/100</span></div>
-      <div class="khgev-metric"><span class="lbl">Charge / 12V</span><span class="val">#realTimePowerKw# kW · #batteryCharge12v#%</span></div>
+      <div class="khgev-metric"><span class="lbl">Batterie 12V</span><span class="val">#batteryCharge12v#%</span></div>
       <div class="khgev-metric"><span class="lbl">Clim</span><span class="val khgev_clim_val"></span></div>
       <div class="khgev-metric"><span class="lbl">Limites AC/DC</span><span class="val">#chargeLimitAC#% / #chargeLimitDC#%</span></div>
     </div>
@@ -88,6 +91,17 @@
       .text(charging ? 'En charge' : (plugged ? 'Branchée' : 'Débranchée'));
 
     $el.find('.khgev_clim_val').text(climActive ? ('ON (' + ('#temperatureSetpoint#' || '--') + '°C)') : 'OFF');
+
+    var chgMin = Number('#estimatedCurrentChargeDuration#');
+    if (!isNaN(chgMin)) {
+      if (chgMin >= 60) {
+        var h = Math.floor(chgMin / 60);
+        var m = chgMin % 60;
+        $el.find('.khgev_chg_dur').text(h + 'h' + (m < 10 ? '0' : '') + m);
+      } else {
+        $el.find('.khgev_chg_dur').text(chgMin + ' min');
+      }
+    }
 
     if (loaEnabled) {
       var $loa = $el.find('.khgev_loa_badge');

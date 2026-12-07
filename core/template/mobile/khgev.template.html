@@ -10,6 +10,9 @@
   <div class="khgev-bat-bar">
     <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
   </div>
+  <div style="font-size:11px;margin-top:3px;text-align:center;">
+    <i class="fas fa-bolt"></i> #realTimePowerKw# kW · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">#estimatedCurrentChargeDuration# min</span>
+  </div>
   <div class="khgev-metrics" style="margin-top:6px;">
     <div class="khgev-metric"><span class="lbl">Odomètre</span><span class="val">#odometer# km</span></div>
     <div class="khgev-metric"><span class="lbl">Conso 30j</span><span class="val">#powerConsumption30d# kWh/100</span></div>
@@ -24,6 +27,16 @@
   <script>
   (function () {
     var $el = $('.eqLogic[data-eqLogic_uid="#uid#"]');
+    var chgMin = Number('#estimatedCurrentChargeDuration#');
+    if (!isNaN(chgMin)) {
+      if (chgMin >= 60) {
+        var h = Math.floor(chgMin / 60);
+        var m = chgMin % 60;
+        $el.find('.khgev_chg_dur').text(h + 'h' + (m < 10 ? '0' : '') + m);
+      } else {
+        $el.find('.khgev_chg_dur').text(chgMin + ' min');
+      }
+    }
     $el.find('.cmd[data-cmd_id]').off('click').on('click', function () {
       var cid = $(this).data('cmd_id');
       if (cid) jeedom.cmd.execute({ id: cid });
