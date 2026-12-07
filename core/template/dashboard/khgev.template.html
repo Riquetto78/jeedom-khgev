@@ -23,7 +23,7 @@
       </div>
       <div><strong>#batteryChargeHV#%</strong> (#batteryRemainKwh# kWh)</div>
       <div style="font-size:11px;margin-top:2px;">SoH : <strong>#batterySoH#%</strong></div>
-      <div style="font-size:11px;margin-top:2px;opacity:0.9;">
+      <div style="font-size:11px;margin-top:2px;opacity:0.9;white-space:nowrap;">
         <i class="fas fa-bolt"></i> <span class="khgev_chg_pwr">--</span> · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">--</span><sup>*</sup>
       </div>
     </div>
@@ -97,14 +97,13 @@
 
     $el.find('.khgev_clim_val').text(climActive ? ('ON (' + ('#temperatureSetpoint#' || '--') + '°C)') : 'OFF');
 
-    function fmtDur(minVal) {
+    function fmtEndTime(minVal) {
       var m = Math.max(0, Math.round(minVal));
-      if (m >= 60) {
-        var h = Math.floor(m / 60);
-        var r = m % 60;
-        return h + 'h' + (r < 10 ? '0' : '') + r;
-      }
-      return m + ' min';
+      if (m === 0) return 'Atteint';
+      var d = new Date(Date.now() + m * 60000);
+      var hh = d.getHours();
+      var mm = d.getMinutes();
+      return (hh < 10 ? '0' : '') + hh + 'h' + (mm < 10 ? '0' : '') + mm;
     }
 
     var hvPct = Number('#batteryChargeHV#');
@@ -117,17 +116,17 @@
 
     if (charging) {
       $el.find('.khgev_chg_pwr').text((!isNaN(realPwr) ? realPwr : 0) + ' kW');
-      $el.find('.khgev_chg_dur').text(!isNaN(curDur) ? fmtDur(curDur) : '--');
+      $el.find('.khgev_chg_dur').text(!isNaN(curDur) ? ('Fin ' + fmtEndTime(curDur)) : '--');
     } else {
       $el.find('.khgev_chg_pwr').text((!isNaN(lastAcPwr) && lastAcPwr > 0) ? (lastAcPwr + ' kW AC') : '-- kW AC');
       if (!isNaN(hvPct) && !isNaN(limitAC) && hvPct >= limitAC) {
-        $el.find('.khgev_chg_dur').text('0 min');
+        $el.find('.khgev_chg_dur').text('Atteint');
       } else if (!isNaN(lastAcPwr) && lastAcPwr > 0 && !isNaN(remainKwh) && remainKwh > 0 && !isNaN(hvPct) && hvPct > 0 && !isNaN(limitAC)) {
         var usefulCap = remainKwh / (hvPct / 100);
         var neededKwh = ((limitAC - hvPct) / 100) * usefulCap;
-        $el.find('.khgev_chg_dur').text(fmtDur((neededKwh / lastAcPwr) * 60));
-      } else if (!isNaN(acStationDur)) {
-        $el.find('.khgev_chg_dur').text(fmtDur(acStationDur));
+        $el.find('.khgev_chg_dur').text('Fin ~' + fmtEndTime((neededKwh / lastAcPwr) * 60));
+      } else if (!isNaN(acStationDur) && acStationDur > 0) {
+        $el.find('.khgev_chg_dur').text('Fin ~' + fmtEndTime(acStationDur));
       } else {
         $el.find('.khgev_chg_dur').text('--');
       }
