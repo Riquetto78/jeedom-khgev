@@ -11,7 +11,10 @@
     <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
   </div>
   <div style="font-size:11px;margin-top:3px;text-align:center;">
-    <i class="fas fa-bolt"></i> #realTimePowerKw# kW · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">#estimatedCurrentChargeDuration# min</span>
+    SoH : <strong>#batterySoH#%</strong>
+  </div>
+  <div style="font-size:11px;margin-top:2px;text-align:center;">
+    <i class="fas fa-bolt"></i> <span class="khgev_chg_pwr">--</span> · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">--</span><sup>*</sup>
   </div>
   <div class="khgev-metrics" style="margin-top:6px;">
     <div class="khgev-metric"><span class="lbl">Odomètre</span><span class="val">#odometer# km</span></div>
@@ -27,14 +30,39 @@
   <script>
   (function () {
     var $el = $('.eqLogic[data-eqLogic_uid="#uid#"]');
-    var chgMin = Number('#estimatedCurrentChargeDuration#');
-    if (!isNaN(chgMin)) {
-      if (chgMin >= 60) {
-        var h = Math.floor(chgMin / 60);
-        var m = chgMin % 60;
-        $el.find('.khgev_chg_dur').text(h + 'h' + (m < 10 ? '0' : '') + m);
+    function fmtDur(minVal) {
+      var m = Math.max(0, Math.round(minVal));
+      if (m >= 60) {
+        var h = Math.floor(m / 60);
+        var r = m % 60;
+        return h + 'h' + (r < 10 ? '0' : '') + r;
+      }
+      return m + ' min';
+    }
+    var charging = Number('#charging#') === 1;
+    var hvPct = Number('#batteryChargeHV#');
+    var remainKwh = Number('#batteryRemainKwh#');
+    var limitAC = Number('#chargeLimitAC#');
+    var realPwr = Number('#realTimePowerKw#');
+    var lastAcPwr = Number('#lastAcChargePowerKw#');
+    var curDur = Number('#estimatedCurrentChargeDuration#');
+    var acStationDur = Number('#estimatedStationChargeDuration#');
+
+    if (charging) {
+      $el.find('.khgev_chg_pwr').text((!isNaN(realPwr) ? realPwr : 0) + ' kW');
+      $el.find('.khgev_chg_dur').text(!isNaN(curDur) ? fmtDur(curDur) : '--');
+    } else {
+      $el.find('.khgev_chg_pwr').text((!isNaN(lastAcPwr) && lastAcPwr > 0) ? (lastAcPwr + ' kW AC') : '-- kW AC');
+      if (!isNaN(hvPct) && !isNaN(limitAC) && hvPct >= limitAC) {
+        $el.find('.khgev_chg_dur').text('0 min');
+      } else if (!isNaN(lastAcPwr) && lastAcPwr > 0 && !isNaN(remainKwh) && remainKwh > 0 && !isNaN(hvPct) && hvPct > 0 && !isNaN(limitAC)) {
+        var usefulCap = remainKwh / (hvPct / 100);
+        var neededKwh = ((limitAC - hvPct) / 100) * usefulCap;
+        $el.find('.khgev_chg_dur').text(fmtDur((neededKwh / lastAcPwr) * 60));
+      } else if (!isNaN(acStationDur)) {
+        $el.find('.khgev_chg_dur').text(fmtDur(acStationDur));
       } else {
-        $el.find('.khgev_chg_dur').text(chgMin + ' min');
+        $el.find('.khgev_chg_dur').text('--');
       }
     }
     $el.find('.cmd[data-cmd_id]').off('click').on('click', function () {

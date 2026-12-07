@@ -524,6 +524,12 @@ class khgev extends eqLogic
         $this->updateInfoCommand('charging', __('en charge', __FILE__), 'binary', $chg['is_charging'] ?? null, true, $force);
         $this->updateInfoCommand('pluged', __('branchée', __FILE__), 'binary', $chg['is_plugged_in'] ?? null, false, $force);
         $this->updateInfoCommand('realTimePowerKw', __('puissance charge', __FILE__), 'numeric', $chg['power_kw'] ?? null, true, $force, 'kW');
+        $pwrKw = floatval($chg['power_kw'] ?? 0);
+        if (!empty($chg['is_charging']) && $pwrKw > 0 && $pwrKw <= 22.5) {
+            $this->setConfiguration('lastAcChargePowerKw', round($pwrKw, 2));
+        }
+        $lastAcPwr = floatval($this->getConfiguration('lastAcChargePowerKw', 0));
+        $this->updateInfoCommand('lastAcChargePowerKw', __('puissance dernière charge AC', __FILE__), 'numeric', $lastAcPwr > 0 ? $lastAcPwr : null, false, $force, 'kW');
         $this->updateInfoCommand('chargingCurrentLevel', __('niveau courant AC', __FILE__), 'numeric', $chg['current_level'] ?? null, false, $force);
         $this->updateInfoCommand('estimatedCurrentChargeDuration', __('durée charge actuelle', __FILE__), 'numeric', $chg['est_current_min'] ?? null, false, $force, 'min');
         $this->updateInfoCommand('estimatedFastChargeDuration', __('durée charge rapide', __FILE__), 'numeric', $chg['est_fast_min'] ?? null, false, $force, 'min');
@@ -776,8 +782,8 @@ class khgev extends eqLogic
         $version = jeedom::versionAlias($_version);
         $keys = [
             'batteryChargeHV', 'batteryRemainKwh', 'batteryCapacityKwh', 'batterySoH', 'batteryCharge12v',
-            'charging', 'pluged', 'realTimePowerKw', 'chargeLimitAC', 'chargeLimitDC',
-            'estimatedCurrentChargeDuration', 'odometer', 'rangeEV', 'totalRange',
+            'charging', 'pluged', 'realTimePowerKw', 'lastAcChargePowerKw', 'chargeLimitAC', 'chargeLimitDC',
+            'estimatedCurrentChargeDuration', 'estimatedStationChargeDuration', 'odometer', 'rangeEV', 'totalRange',
             'powerConsumption30d', 'consumptionDrive', 'consumptionAfterCharge', 'consumptionAccumulated',
             'energyLastPctDriving', 'energyLastPctClimate', 'energyLastPctElectronics', 'energyLastPctBatteryCare',
             'climateActive', 'temperatureSetpoint', 'defrost', 'steeringwheelHeat',
