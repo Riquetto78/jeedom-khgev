@@ -43,10 +43,9 @@ class khgev extends eqLogic
 
         $venvPython = realpath(__DIR__ . '/../../resources/venv/bin/python3');
         if ($venvPython && is_executable($venvPython)) {
-            $cmd = escapeshellarg($venvPython) . ' -c "import hyundai_kia_connect_api, aiohttp, Crypto" 2>/dev/null';
-            $rc = 1;
-            exec($cmd, $out, $rc);
-            if ($rc === 0) {
+            $hasLib = !empty(glob(__DIR__ . '/../../resources/venv/lib/python*/site-packages/hyundai_kia_connect_api'));
+            $hasHttp = !empty(glob(__DIR__ . '/../../resources/venv/lib/python*/site-packages/aiohttp'));
+            if ($hasLib && $hasHttp) {
                 $return['state'] = 'ok';
             }
         }
