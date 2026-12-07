@@ -1,16 +1,19 @@
-<div class="eqLogic eqLogic-widget allowResize khgev-widget #eqLogic_class# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" style="width:#width#;height:#height#;#style#">
+<div class="eqLogic eqLogic-widget allowResize #custom_layout# #eqLogic_class# #class# #category#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width:#width#;height:#height#;#style#">
   <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css" />
-
-  <div class="khgev-header">
-    <div class="khgev-title">
-      <a href="#eqLink#">#name_display#</a>
-    </div>
-    <div class="khgev-badges">
-      <span class="khgev-badge khgev_lock_badge"></span>
-      <span class="khgev-badge khgev_plug_badge"></span>
-      <span class="khgev-badge khgev_loa_badge" style="display:none;"></span>
-    </div>
+  <div class="widget-name">
+    <span style="color:#background-color#" title="#alert_name#"><i class='#alert_icon#'></i></span>
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></span>
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
   </div>
+  <div class="khgev-widget">
+    <div class="khgev-header">
+      <div class="khgev-badges">
+        <span class="khgev-badge khgev_lock_badge"></span>
+        <span class="khgev-badge khgev_plug_badge"></span>
+        <span class="khgev-badge khgev_loa_badge" style="display:none;"></span>
+      </div>
+    </div>
 
   <div class="khgev-main">
     <div class="khgev-car-box">
@@ -67,6 +70,7 @@
     <span>Màj : #lastCommunication#</span>
   </div>
 
+  </div>
   <script>
   (function () {
     var $el = $('.eqLogic[data-eqLogic_uid="#uid#"]');

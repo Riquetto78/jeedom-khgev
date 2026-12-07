@@ -1,12 +1,17 @@
-<div class="eqLogic eqLogic-widget khgev-widget #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" style="#style#">
+<div class="eqLogic eqLogic-widget #class# #category#" data-eqLogic_id="#id#" data-eqType="#eqType#" data-version="#version#" data-eqLogic_uid="#uid#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="#style#">
   <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css" />
-  <div class="khgev-header">
-    <div class="khgev-title">#name_display#</div>
-    <div class="khgev-badges">
+  <span class="cmd refresh pull-right cursor" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></span>
+  <center>
+    <span class="widget-name">
+      <span class="warning" title="#alert_name#"><i class='#alert_icon#'></i></span>
+      <span>#name_display# <span class="object_name">#object_name#</span></span><br/>
+    </span>
+  </center>
+  <div class="khgev-widget">
+    <div class="khgev-badges" style="justify-content:center;margin-bottom:6px;">
       <span class="khgev-badge">#batteryChargeHV#%</span>
       <span class="khgev-badge">#rangeEV# km</span>
     </div>
-  </div>
   <div class="khgev-bat-bar">
     <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
   </div>
@@ -26,6 +31,7 @@
     <button class="btn btn-default cmd" data-cmd_id="#action_unlock_id#"><i class="fas fa-unlock"></i></button>
     <button class="btn btn-info cmd" data-cmd_id="#action_startClimateWinter_id#"><i class="fas fa-snowflake"></i></button>
     <button class="btn btn-warning cmd" data-cmd_id="#action_startClimateSummer_id#"><i class="fas fa-sun"></i></button>
+  </div>
   </div>
   <script>
   (function () {
