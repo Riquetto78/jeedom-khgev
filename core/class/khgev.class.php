@@ -34,6 +34,13 @@ class khgev extends eqLogic
         return ($port >= 1024 && $port <= 65535) ? $port : 8095;
     }
 
+    public static function getVenvPython(): string
+    {
+        // Resolve venv directory only (not bin/python3 symlink) so Python reads pyvenv.cfg
+        $venvDir = realpath(__DIR__ . '/../../resources/venv');
+        return $venvDir ? ($venvDir . '/bin/python3') : '';
+    }
+
     public static function dependancy_info(): array
     {
         $return = [];
@@ -41,7 +48,7 @@ class khgev extends eqLogic
         $return['progress_file'] = jeedom::getTmpFolder(self::PLUGIN_ID) . '/dependancy';
         $return['state'] = 'nok';
 
-        $venvPython = realpath(__DIR__ . '/../../resources/venv/bin/python3');
+        $venvPython = self::getVenvPython();
         if ($venvPython && is_executable($venvPython)) {
             $hasLib = !empty(glob(__DIR__ . '/../../resources/venv/lib/python*/site-packages/hyundai_kia_connect_api'));
             $hasHttp = !empty(glob(__DIR__ . '/../../resources/venv/lib/python*/site-packages/aiohttp'));
@@ -122,7 +129,7 @@ class khgev extends eqLogic
         file_put_contents(self::CFG_FILE, json_encode($cfg));
         @chmod(self::CFG_FILE, 0600);
 
-        $venvPython = realpath(__DIR__ . '/../../resources/venv/bin/python3');
+        $venvPython = self::getVenvPython();
         $daemonScript = realpath(__DIR__ . '/../../resources/khgev_daemon/daemon.py');
         $logFile = log::getPathToLog(self::PLUGIN_ID . '_daemon');
 
@@ -218,7 +225,7 @@ class khgev extends eqLogic
             return self::callDaemon('/test-login', 'POST', $params, 45);
         }
 
-        $venvPython = realpath(__DIR__ . '/../../resources/venv/bin/python3');
+        $venvPython = self::getVenvPython();
         $daemonDir = realpath(__DIR__ . '/../../resources/khgev_daemon');
         if (!$venvPython || !$daemonDir) {
             throw new Exception(__('Dépendances Python non installées', __FILE__));
