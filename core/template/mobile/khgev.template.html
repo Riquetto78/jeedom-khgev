@@ -1,0 +1,33 @@
+<div class="eqLogic eqLogic-widget khgev-widget #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" style="#style#">
+  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css" />
+  <div class="khgev-header">
+    <div class="khgev-title">#name_display#</div>
+    <div class="khgev-badges">
+      <span class="khgev-badge">#batteryChargeHV#%</span>
+      <span class="khgev-badge">#rangeEV# km</span>
+    </div>
+  </div>
+  <div class="khgev-bat-bar">
+    <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
+  </div>
+  <div class="khgev-metrics" style="margin-top:6px;">
+    <div class="khgev-metric"><span class="lbl">Odomètre</span><span class="val">#odometer# km</span></div>
+    <div class="khgev-metric"><span class="lbl">Conso 30j</span><span class="val">#powerConsumption30d# kWh/100</span></div>
+  </div>
+  <div class="khgev-actions">
+    <button class="btn btn-default cmd" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></button>
+    <button class="btn btn-primary cmd" data-cmd_id="#action_lock_id#"><i class="fas fa-lock"></i></button>
+    <button class="btn btn-default cmd" data-cmd_id="#action_unlock_id#"><i class="fas fa-unlock"></i></button>
+    <button class="btn btn-info cmd" data-cmd_id="#action_startClimateWinter_id#"><i class="fas fa-snowflake"></i></button>
+    <button class="btn btn-warning cmd" data-cmd_id="#action_startClimateSummer_id#"><i class="fas fa-sun"></i></button>
+  </div>
+  <script>
+  (function () {
+    var $el = $('.eqLogic[data-eqLogic_uid="#uid#"]');
+    $el.find('.cmd[data-cmd_id]').off('click').on('click', function () {
+      var cid = $(this).data('cmd_id');
+      if (cid) jeedom.cmd.execute({ id: cid });
+    });
+  })();
+  </script>
+</div>

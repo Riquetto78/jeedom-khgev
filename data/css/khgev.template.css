@@ -1,0 +1,120 @@
+.khgev-widget {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  min-width: 340px;
+}
+.khgev-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.khgev-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+.khgev-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.khgev-badge {
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(128,128,128,0.2);
+}
+.khgev-badge.ok { background: #16a34a; color: #fff; }
+.khgev-badge.warn { background: #dc2626; color: #fff; }
+.khgev-badge.info { background: #0284c7; color: #fff; }
+
+.khgev-main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.khgev-car-box {
+  flex: 0 0 150px;
+  text-align: center;
+}
+.khgev-car-box img {
+  width: 145px;
+  height: auto;
+}
+.khgev-metrics {
+  flex: 1 1 180px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(85px, 1fr));
+  gap: 6px;
+}
+.khgev-metric {
+  background: rgba(128,128,128,0.12);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.khgev-metric .lbl {
+  font-size: 10px;
+  opacity: 0.75;
+  display: block;
+}
+.khgev-metric .val {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.khgev-bat-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(128,128,128,0.25);
+  margin: 8px 0 4px;
+  overflow: hidden;
+}
+.khgev-bat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+  transition: width 0.3s ease;
+}
+
+.khgev-energy-bar {
+  display: flex;
+  height: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(128,128,128,0.2);
+  margin: 6px 0 3px;
+}
+.khgev-seg-drv { background: #3b82f6; }
+.khgev-seg-clm { background: #f97316; }
+.khgev-seg-elc { background: #a855f7; }
+.khgev-seg-bat { background: #eab308; }
+
+.khgev-energy-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.khgev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.khgev-actions .btn {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.khgev-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 10px;
+  opacity: 0.75;
+}

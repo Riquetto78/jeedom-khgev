@@ -1,0 +1,10 @@
+{
+  "plugins/khgev/plugin_info/configuration.php": {
+    "Région": "Region",
+    "Marque": "Brand",
+    "Email du compte connecté": "Connected account email",
+    "Mot de passe": "Password",
+    "Code PIN": "PIN code",
+    "Port du démon Python": "Python daemon port"
+  }
+}

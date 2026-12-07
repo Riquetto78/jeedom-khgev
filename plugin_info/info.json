@@ -1,0 +1,33 @@
+{
+  "id": "khgev",
+  "name": "KHG EV",
+  "description": {
+    "fr_FR": "Plugin Jeedom complet pour véhicules Kia, Hyundai et Genesis (API OneApp/CCI & CCS2) : batterie, énergie, décomposition consommation %, climatisation Hiver/Été, charge, V2L et suivi LOA.",
+    "en_US": "Complete Jeedom plugin for Kia, Hyundai and Genesis vehicles (OneApp/CCI & CCS2 API): battery, energy, consumption breakdown %, Winter/Summer climate profiles, charging, V2L and lease tracking."
+  },
+  "licence": "GPLv3",
+  "author": "Eric",
+  "require": "4.4",
+  "category": "devicecommunication",
+  "hasDependency": true,
+  "maxDependancyInstallTime": 15,
+  "hasOwnDeamon": true,
+  "changelog": "https://github.com/eynarderic/jeedom-khgev/blob/main/docs/fr_FR/changelog.md",
+  "documentation": "https://github.com/eynarderic/jeedom-khgev/blob/main/docs/fr_FR/index.md",
+  "language": [
+    "fr_FR",
+    "en_US"
+  ],
+  "compatibility": [
+    "jeedomboard",
+    "smart",
+    "rpi",
+    "docker",
+    "diy",
+    "v4"
+  ],
+  "os": {
+    "min": 11,
+    "max": 12.99
+  }
+}

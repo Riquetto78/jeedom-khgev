@@ -1,0 +1,115 @@
+<div class="eqLogic eqLogic-widget allowResize khgev-widget #eqLogic_class# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" style="width:#width#;height:#height#;#style#">
+  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css" />
+
+  <div class="khgev-header">
+    <div class="khgev-title">
+      <a href="#eqLink#">#name_display#</a>
+    </div>
+    <div class="khgev-badges">
+      <span class="khgev-badge khgev_lock_badge"></span>
+      <span class="khgev-badge khgev_plug_badge"></span>
+      <span class="khgev-badge khgev_loa_badge" style="display:none;"></span>
+    </div>
+  </div>
+
+  <div class="khgev-main">
+    <div class="khgev-car-box">
+      <img src="#vehicle_image#" alt="#vehicle_model#" />
+      <div class="khgev-bat-bar" title="Batterie HV #batteryChargeHV#%">
+        <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
+      </div>
+      <div><strong>#batteryChargeHV#%</strong> (#batteryRemainKwh# kWh) · SoH #batterySoH#%</div>
+    </div>
+
+    <div class="khgev-metrics">
+      <div class="khgev-metric"><span class="lbl">Autonomie EV</span><span class="val">#rangeEV# km</span></div>
+      <div class="khgev-metric"><span class="lbl">Odomètre</span><span class="val">#odometer# km</span></div>
+      <div class="khgev-metric"><span class="lbl">Conso moy. 30j</span><span class="val">#powerConsumption30d# kWh/100</span></div>
+      <div class="khgev-metric"><span class="lbl">Charge / 12V</span><span class="val">#realTimePowerKw# kW · #batteryCharge12v#%</span></div>
+      <div class="khgev-metric"><span class="lbl">Clim</span><span class="val khgev_clim_val"></span></div>
+      <div class="khgev-metric"><span class="lbl">Limites AC/DC</span><span class="val">#chargeLimitAC#% / #chargeLimitDC#%</span></div>
+    </div>
+  </div>
+
+  <div class="khgev-energy-wrap" style="margin-top:6px;">
+    <div class="khgev-energy-bar">
+      <div class="khgev-seg-drv" style="width:#energyLastPctDriving#%;"></div>
+      <div class="khgev-seg-clm" style="width:#energyLastPctClimate#%;"></div>
+      <div class="khgev-seg-elc" style="width:#energyLastPctElectronics#%;"></div>
+      <div class="khgev-seg-bat" style="width:#energyLastPctBatteryCare#%;"></div>
+    </div>
+    <div class="khgev-energy-legend">
+      <span><i class="fas fa-circle" style="color:#3b82f6;"></i> Conduite #energyLastPctDriving#%</span>
+      <span><i class="fas fa-circle" style="color:#f97316;"></i> Clim #energyLastPctClimate#%</span>
+      <span><i class="fas fa-circle" style="color:#a855f7;"></i> Élec #energyLastPctElectronics#%</span>
+      <span><i class="fas fa-circle" style="color:#eab308;"></i> Batt #energyLastPctBatteryCare#%</span>
+    </div>
+  </div>
+
+  <div class="khgev-actions">
+    <button class="btn btn-default cmd" data-cmd_id="#action_refresh_id#" title="Rafraîchir cache"><i class="fas fa-sync"></i></button>
+    <button class="btn btn-default cmd" data-cmd_id="#action_refreshForce_id#" title="Réveiller véhicule"><i class="fas fa-car-battery"></i></button>
+    <button class="btn btn-primary cmd" data-cmd_id="#action_lock_id#" title="Verrouiller"><i class="fas fa-lock"></i></button>
+    <button class="btn btn-default cmd" data-cmd_id="#action_unlock_id#" title="Déverrouiller"><i class="fas fa-unlock"></i></button>
+    <button class="btn btn-info cmd" data-cmd_id="#action_startClimateWinter_id#" title="Profil Hiver"><i class="fas fa-snowflake"></i> Hiver</button>
+    <button class="btn btn-warning cmd" data-cmd_id="#action_startClimateSummer_id#" title="Profil Été"><i class="fas fa-sun"></i> Été</button>
+    <button class="btn btn-default cmd" data-cmd_id="#action_stopClimate_id#" title="Arrêter Clim"><i class="fas fa-power-off"></i></button>
+    <button class="btn btn-success cmd" data-cmd_id="#action_startCharging_id#" title="Démarrer charge"><i class="fas fa-bolt"></i></button>
+    <button class="btn btn-danger cmd" data-cmd_id="#action_stopCharging_id#" title="Arrêter charge"><i class="fas fa-stop"></i></button>
+  </div>
+
+  <div class="khgev-footer">
+    <span class="khgev_pos_wrap"><a class="khgev_pos_link" target="_blank" href="#"><i class="fas fa-map-marker-alt"></i> Position</a></span>
+    <span>Màj : #lastCommunication#</span>
+  </div>
+
+  <script>
+  (function () {
+    var $el = $('.eqLogic[data-eqLogic_uid="#uid#"]');
+    var locked = Number('#locked#') === 1;
+    var plugged = Number('#pluged#') === 1;
+    var charging = Number('#charging#') === 1;
+    var climActive = Number('#climateActive#') === 1;
+    var lat = Number('#lat#');
+    var lon = Number('#long#');
+    var loaEnabled = Number('#loa_enabled#') === 1;
+    var loaAlert = Number('#loaAlert#') === 1;
+    var loaDeltaPct = '#loaDeltaPct#';
+    var loaMsg = '#loaAlertMessage#';
+
+    $el.find('.khgev_lock_badge')
+      .toggleClass('ok', locked)
+      .toggleClass('warn', !locked)
+      .text(locked ? 'Verrouillée' : 'Ouverte');
+
+    $el.find('.khgev_plug_badge')
+      .toggleClass('ok', charging)
+      .toggleClass('info', plugged && !charging)
+      .text(charging ? 'En charge' : (plugged ? 'Branchée' : 'Débranchée'));
+
+    $el.find('.khgev_clim_val').text(climActive ? ('ON (' + ('#temperatureSetpoint#' || '--') + '°C)') : 'OFF');
+
+    if (loaEnabled) {
+      var $loa = $el.find('.khgev_loa_badge');
+      $loa.show()
+        .toggleClass('warn', loaAlert)
+        .toggleClass('ok', !loaAlert)
+        .attr('title', loaMsg)
+        .text('LOA ' + (loaDeltaPct !== '' ? (Number(loaDeltaPct) > 0 ? '+' : '') + loaDeltaPct + '%' : ''));
+    }
+
+    if (!isNaN(lat) && !isNaN(lon) && (lat !== 0 || lon !== 0)) {
+      $el.find('.khgev_pos_link').attr('href', 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=17/' + lat + '/' + lon);
+    } else {
+      $el.find('.khgev_pos_wrap').hide();
+    }
+
+    $el.find('.cmd[data-cmd_id]').off('click').on('click', function () {
+      var cid = $(this).data('cmd_id');
+      if (cid) {
+        jeedom.cmd.execute({ id: cid });
+      }
+    });
+  })();
+  </script>
+</div>
