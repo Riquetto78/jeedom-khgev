@@ -25,7 +25,7 @@ from hyundai_kia_connect_api import (
 )
 from hyundai_kia_connect_api.exceptions import RateLimitingError
 
-from cci_auth import DEFAULT_BUNDLE_PATH, refresh_or_login_cci
+from cci_auth import DEFAULT_BUNDLE_PATH, login_cci, refresh_or_login_cci
 from serializer import serialize_vehicle_state, serialize_vehicle_summary
 
 REGION_MAP = {"EU": 1, "CA": 2, "US": 3}
@@ -37,6 +37,15 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S",
 )
 LOG = logging.getLogger("khgev_daemon")
+
+
+def _ensure_bearer(token_str: str) -> str:
+    val = str(token_str or "").strip()
+    if not val:
+        return ""
+    if val.lower().startswith("bearer "):
+        return val
+    return f"Bearer {val}"
 
 
 def _parse_time_hhmm(val: str | None) -> dt.time | None:
@@ -122,7 +131,7 @@ class DaemonService:
                 self.vm.token = Token(
                     username=self.username,
                     password=self.password,
-                    access_token=bundle["accessToken"],
+                    access_token=_ensure_bearer(bundle["accessToken"]),
                     refresh_token=bundle.get("refreshToken", ""),
                     device_id=self._device_id_cache,
                     valid_until=dt.datetime.fromtimestamp(
@@ -184,13 +193,13 @@ class DaemonService:
         def _do() -> dict[str, Any]:
             vm = self._build_vm(reg, brd, user, pwd, pin, lang)
             if self._uses_cci(reg, brd):
-                bundle = refresh_or_login_cci(brd, user, pwd, lang, DEFAULT_BUNDLE_PATH)
+                bundle = login_cci(brd, user, pwd, lang, DEFAULT_BUNDLE_PATH)
                 stamp = vm.api._get_stamp()
                 dev_id = vm.api._get_device_id(stamp)
                 vm.token = Token(
                     username=user,
                     password=pwd,
-                    access_token=bundle["accessToken"],
+                    access_token=_ensure_bearer(bundle["accessToken"]),
                     refresh_token=bundle.get("refreshToken", ""),
                     device_id=dev_id,
                     valid_until=dt.datetime.fromtimestamp(
@@ -301,6 +310,7 @@ def create_app(service: DaemonService) -> web.Application:
             res = await service.test_login(payload if isinstance(payload, dict) else {})
             return web.json_response(res)
         except Exception as exc:
+            LOG.warning("Test login failed: %s", exc)
             return web.json_response({"ok": False, "error": str(exc)}, status=400)
 
     async def handle_vehicles(_request: web.Request) -> web.Response:
