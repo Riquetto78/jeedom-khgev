@@ -25,15 +25,17 @@ Dans **Plugins → Communication → KHG EV**, ajouter un équipement puis le co
 
 ### Onglet « Équipement »
 - **Véhicule (VIN)** : sélectionner le véhicule remonté par le compte.
-- **Fréquence cache serveur** (`15` min par défaut) : interroge le cache cloud sans réveiller le véhicule.
+- **Image (débranchée) & Image (branchée)** : choisir une image existante ou cliquer sur **Téléverser** (`.png`, `.jpg`, `.webp`, `.svg`, redimensionnement automatique max `640 px`). Par défaut, l'image branchée bascule automatiquement sur `*_branchee.*` si elle existe.
+- **Fréquence cache serveur** (`15` min par défaut) : interroge le cache cloud sans réveiller le véhicule (**pas de sollicitation de la batterie 12V**).
 - **Fréquence réveil véhicule** (`0` par défaut = manuel) : interroge directement la voiture (utiliser avec modération, ex. `360` min max).
 - **Fréquence mode live** (`3` min par défaut) : fréquence active uniquement quand le mode live est déclenché.
 
-### Onglet « Contrôle & Profils »
+### Onglet « Contrôle & Profils » (5 panneaux)
 Panneau ordonné par fonction :
 - **Profil Hiver** : température cible, durée, dégivrage pare-brise, lunette/rétros, volant chauffant, niveaux des 4 sièges (`0–3`). Sauvegarder puis cliquer sur **Lancer profil Hiver** (ou utiliser la commande action `startClimateWinter`).
 - **Profil Été** : température fraîche, durée, ventilation des 4 sièges. Sauvegarder puis cliquer sur **Lancer profil Été** (ou `startClimateSummer`).
-- **Charge & Programmation** : limites AC/DC (`50–100 %`), courant de charge AC (`100 %`, `90 %`, `60 %`), limite V2L (`20–80 %`), heures creuses et départs planifiés 1 & 2. Cliquer sur **Appliquer à la voiture** après sauvegarde.
+- **Charge (Limites & V2L)** : limites AC/DC (`50–100 %`), courant de charge AC (`100 %`, `90 %`, `60 %`), limite V2L (`20–80 %`) + bouton **Appliquer**.
+- **Programmation (Heures creuses & Départs)** : activation charge programmée, *Heures creuses uniquement* (ne charge que dans la plage définie si coché, sinon peut démarrer plus tôt pour atteindre la limite à temps), plages heures creuses, départs 1 & 2, climatisation au départ + bouton **Envoyer à la voiture**.
 - **Suivi LOA** : activation, dates début/fin de contrat, kilométrage initial, kilométrage maximum, seuil d'alerte (`± %`). Calculé localement à chaque mise à jour de l'odomètre (**0 appel API**).
 
 ### Onglet « Mode live »
@@ -43,13 +45,14 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 
 ## 3. Lecture du Widget
 
-- **Badges en haut** : état du verrouillage (`Verrouillée` / `Ouverte`), état prise/charge (`En charge` / `Branchée` / `Débranchée`), et badge **LOA** (vert si OK, rouge si dépassement du seuil `± %`).
-- **Sous la barre batterie verte** :
+- **Badges en haut** : état du verrouillage (`Verrouillée` / `Ouverte`), badge prise (`En charge` vert / `Branchée` bleu / masqué si débranchée), et badge **LOA** (vert si OK, rouge bordeaux si dépassement du seuil `± %`).
+- **Sous la barre batterie verte** (animée pendant la charge) :
   - `%` batterie HV et énergie restante (`kWh`).
+  - Puissance & heure estimée de fin de charge<sup>\*</sup> :
+    - **En cours de charge** (`charging = 1`) : puissance instantanée en `kW` et heure estimée de fin (`Fin HHhMM*`).
+    - **À l'arrêt** (`charging = 0`) : vitesse de la dernière charge AC mémorisée et heure estimée de fin (`Fin ~HHhMM*`) sur borne AC pour atteindre la **Limite AC<sup>\*</sup>** configurée.
   - **SoH** (état de santé de la batterie en `%`).
-  - Puissance & durée estimée<sup>\*</sup> :
-    - **En cours de charge** (`charging = 1`) : puissance instantanée en `kW` et temps restant de la charge en cours.
-    - **À l'arrêt** (`charging = 0`) : puissance de la dernière charge AC enregistrée et temps estimé sur borne AC pour atteindre la **Limite AC<sup>\*</sup>** configurée.
+- **Tuile Alertes** : 5 pictogrammes (ouvrants, pression pneus, lave-glace, liquide de frein, pile clé), grisés quand OK et orange en cas d'alerte.
 - **Barre de répartition énergétique** : pourcentages *Conduite*, *Clim*, *Électronique* et *Entretien batterie* du dernier jour enregistré.
 
 ---
