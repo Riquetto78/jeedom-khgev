@@ -78,6 +78,25 @@
   background: linear-gradient(90deg, #22c55e, #10b981);
   transition: width 0.3s ease;
 }
+@keyframes khgev-charge-flow {
+  0% { background-position: 0 0; }
+  100% { background-position: 28px 0; }
+}
+.khgev-bat-fill.charging {
+  background-color: #16a34a;
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.3) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.3) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+  animation: khgev-charge-flow 1.1s linear infinite;
+}
 
 .khgev-energy-bar {
   display: flex;

@@ -96,6 +96,7 @@
       .text(charging ? 'En charge' : (plugged ? 'Branchée' : 'Débranchée'));
 
     $el.find('.khgev_car_img').attr('src', plugged ? '#vehicle_image_plugged#' : '#vehicle_image#');
+    $el.find('.khgev-bat-fill').toggleClass('charging', charging);
 
     $el.find('.khgev_clim_val').text(climActive ? ('ON (' + ('#temperatureSetpoint#' || '--') + '°C)') : 'OFF');
 

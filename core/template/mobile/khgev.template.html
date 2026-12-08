@@ -45,6 +45,7 @@
       return (hh < 10 ? '0' : '') + hh + 'h' + (mm < 10 ? '0' : '') + mm;
     }
     var charging = Number('#charging#') === 1;
+    $el.find('.khgev-bat-fill').toggleClass('charging', charging);
     var hvPct = Number('#batteryChargeHV#');
     var remainKwh = Number('#batteryRemainKwh#');
     var limitAC = Number('#chargeLimitAC#');
