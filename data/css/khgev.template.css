@@ -2,7 +2,10 @@
   padding: 10px;
   border-radius: 8px;
   font-size: 12px;
-  min-width: 340px;
+  min-width: 320px;
+}
+[data-version="dashboard"] .khgev-widget {
+  min-width: 512px;
 }
 .khgev-header {
   display: flex;
@@ -46,12 +49,17 @@
   flex-wrap: wrap;
 }
 .khgev-car-box {
-  flex: 0 0 150px;
+  flex: 0 0 300px;
   text-align: center;
 }
 .khgev-car-box img {
-  width: 145px;
+  width: 290px;
   height: auto;
+}
+.khgev-car-box .khgev-bat-bar {
+  height: 20px;
+  border-radius: 10px;
+  margin: 10px 0 6px;
 }
 .khgev-metrics {
   flex: 1 1 180px;
