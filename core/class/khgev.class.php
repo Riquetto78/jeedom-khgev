@@ -787,7 +787,9 @@ class khgev extends eqLogic
             'powerConsumption30d', 'consumptionDrive', 'consumptionAfterCharge', 'consumptionAccumulated',
             'energyLastPctDriving', 'energyLastPctClimate', 'energyLastPctElectronics', 'energyLastPctBatteryCare',
             'climateActive', 'temperatureSetpoint', 'defrost', 'steeringwheelHeat',
-            'locked', 'hoodOpen', 'trunkOpen', 'lat', 'long', 'lastCommunication',
+            'locked', 'hoodOpen', 'trunkOpen', 'frontLeftOpen', 'frontRightOpen', 'backLeftOpen', 'backRightOpen',
+            'allTirePressureWarningLamp', 'washerFluidWarning', 'brakeFluidWarning', 'smartKeyBatteryWarning',
+            'lat', 'long', 'lastCommunication',
             'loaExpectedKm', 'loaDeltaKm', 'loaDeltaPct', 'loaAlert', 'loaStatus', 'loaAlertMessage',
             'liveModeEnabled',
         ];

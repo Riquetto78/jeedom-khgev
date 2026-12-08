@@ -1,5 +1,5 @@
 <div class="eqLogic eqLogic-widget allowResize #custom_layout# #eqLogic_class# #class# #category#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width:#width#;height:#height#;#style#">
-  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css?v=2" />
+  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css?v=3" />
   <div class="widget-name" style="text-align:center;">
     <span style="color:#background-color#" title="#alert_name#"><i class='#alert_icon#'></i></span>
     <span class="cmd refresh pull-right cursor" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></span>
@@ -33,7 +33,15 @@
       <div class="khgev-metric"><span class="lbl">Odomètre</span><span class="val">#odometer# km</span></div>
       <div class="khgev-metric"><span class="lbl">Conso moy. 30j</span><span class="val">#powerConsumption30d# kWh/100</span></div>
       <div class="khgev-metric"><span class="lbl">Batterie 12V</span><span class="val">#batteryCharge12v#%</span></div>
-      <div class="khgev-metric"><span class="lbl">Clim</span><span class="val khgev_clim_val"></span></div>
+      <div class="khgev-metric"><span class="lbl">Alertes</span>
+        <span class="val khgev_alerts_row" style="display:flex;gap:8px;align-items:center;margin-top:2px;">
+          <i class="fas fa-door-open khgev_al_door" title="Ouvrants : OK"></i>
+          <i class="fas fa-circle-notch khgev_al_tire" title="Pression pneus : OK"></i>
+          <i class="fas fa-tint khgev_al_washer" title="Lave-glace : OK"></i>
+          <i class="fas fa-exclamation-triangle khgev_al_brake" title="Liquide de frein : OK"></i>
+          <i class="fas fa-key khgev_al_key" title="Pile clé : OK"></i>
+        </span>
+      </div>
       <div class="khgev-metric"><span class="lbl">Limites AC<sup>*</sup>/DC</span><span class="val">#chargeLimitAC#% / #chargeLimitDC#%</span></div>
     </div>
   </div>
@@ -90,15 +98,29 @@
       .toggleClass('warn', !locked)
       .text(locked ? 'Verrouillée' : 'Ouverte');
 
-    $el.find('.khgev_plug_badge')
-      .toggleClass('ok', charging)
-      .toggleClass('info', plugged && !charging)
-      .text(charging ? 'En charge' : (plugged ? 'Branchée' : 'Débranchée'));
+    var $plugBadge = $el.find('.khgev_plug_badge');
+    if (plugged) {
+      $plugBadge.show().removeClass('ok warn').addClass('info').text('Branchée');
+    } else {
+      $plugBadge.hide();
+    }
 
     $el.find('.khgev_car_img').attr('src', plugged ? '#vehicle_image_plugged#' : '#vehicle_image#');
     $el.find('.khgev-bat-fill').toggleClass('charging', charging);
 
-    $el.find('.khgev_clim_val').text(climActive ? ('ON (' + ('#temperatureSetpoint#' || '--') + '°C)') : 'OFF');
+    var openDoor = Number('#hoodOpen#') === 1 || Number('#trunkOpen#') === 1 ||
+      Number('#frontLeftOpen#') === 1 || Number('#frontRightOpen#') === 1 ||
+      Number('#backLeftOpen#') === 1 || Number('#backRightOpen#') === 1;
+    var alTire = Number('#allTirePressureWarningLamp#') === 1;
+    var alWasher = Number('#washerFluidWarning#') === 1;
+    var alBrake = Number('#brakeFluidWarning#') === 1;
+    var alKey = Number('#smartKeyBatteryWarning#') === 1;
+
+    $el.find('.khgev_al_door').toggleClass('is-alert', openDoor).attr('title', openDoor ? 'Ouvrant(s) ouvert(s) !' : 'Ouvrants : OK');
+    $el.find('.khgev_al_tire').toggleClass('is-alert', alTire).attr('title', alTire ? 'Alerte pression pneus !' : 'Pression pneus : OK');
+    $el.find('.khgev_al_washer').toggleClass('is-alert', alWasher).attr('title', alWasher ? 'Niveau lave-glace bas !' : 'Lave-glace : OK');
+    $el.find('.khgev_al_brake').toggleClass('is-alert', alBrake).attr('title', alBrake ? 'Alerte liquide de frein !' : 'Liquide de frein : OK');
+    $el.find('.khgev_al_key').toggleClass('is-alert', alKey).attr('title', alKey ? 'Pile clé faible !' : 'Pile clé : OK');
 
     function fmtEndTime(minVal) {
       var m = Math.max(0, Math.round(minVal));
@@ -138,7 +160,7 @@
     if (loaEnabled) {
       var $loa = $el.find('.khgev_loa_badge');
       $loa.show()
-        .toggleClass('warn', loaAlert)
+        .toggleClass('bordeaux', loaAlert)
         .toggleClass('ok', !loaAlert)
         .attr('title', loaMsg)
         .text('LOA ' + (loaDeltaPct !== '' ? (Number(loaDeltaPct) > 0 ? '+' : '') + loaDeltaPct + '%' : ''));
