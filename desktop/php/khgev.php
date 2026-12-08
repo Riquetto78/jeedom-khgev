@@ -288,19 +288,19 @@ if (empty($vehicleImgs)) {
                                 <div class="panel-body">
                                     <div class="form-group">
                                         <label class="col-sm-5 control-label">{{Limite charge AC / DC (%)}}</label>
-                                        <div class="col-sm-3"><input type="number" min="50" max="100" step="10" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgLimitAC" placeholder="80" /></div>
-                                        <div class="col-sm-3"><input type="number" min="50" max="100" step="10" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgLimitDC" placeholder="80" /></div>
+                                        <div class="col-sm-3"><input type="number" min="50" max="100" step="10" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgLimitAC" placeholder="AC (80)" /></div>
+                                        <div class="col-sm-3"><input type="number" min="50" max="100" step="10" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgLimitDC" placeholder="DC (80)" /></div>
                                     </div>
                                     <div class="form-group">
                                         <label class="col-sm-5 control-label">{{Courant AC / Limite V2L (%)}}</label>
-                                        <div class="col-sm-4">
+                                        <div class="col-sm-3">
                                             <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgChargingCurrent">
                                                 <option value="1">100% (Max)</option>
                                                 <option value="2">90% (Réduit)</option>
                                                 <option value="3">60% (Min)</option>
                                             </select>
                                         </div>
-                                        <div class="col-sm-3"><input type="number" min="20" max="80" step="5" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgV2lLimit" placeholder="20" /></div>
+                                        <div class="col-sm-3"><input type="number" min="20" max="80" step="5" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgV2lLimit" placeholder="V2L (20)" /></div>
                                     </div>
                                 </div>
                             </div>
@@ -320,22 +320,28 @@ if (empty($vehicleImgs)) {
                                         <div class="col-sm-7">
                                             <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedChargeEnabled" />{{Charge programmée}}</label>
                                             <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgOffPeakOnly" />{{Heures creuses uniquement}}</label>
+                                            <div class="help-block" style="margin-top:4px;margin-bottom:0;font-size:11px;">
+                                                {{« Heures creuses uniquement » : si coché, la voiture ne charge que dans la plage définie ; sinon elle privilégie cette plage mais peut démarrer plus tôt pour atteindre la limite à temps.}}
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="col-sm-5 control-label">{{Heures creuses (Début / Fin)}}</label>
-                                        <div class="col-sm-3"><input type="time" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgOffPeakStart" /></div>
-                                        <div class="col-sm-3"><input type="time" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgOffPeakEnd" /></div>
+                                        <div class="col-sm-3"><input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgOffPeakStart" /></div>
+                                        <div class="col-sm-3"><input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgOffPeakEnd" /></div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Départ 1 (Semaine) / Départ 2 (WE)}}</label>
-                                        <div class="col-sm-3">
-                                            <label><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgDep1Enabled" /> {{Actif}}</label>
-                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep1Time" />
+                                        <label class="col-sm-5 control-label">{{Départ 1 (Semaine)}}</label>
+                                        <div class="col-sm-7" style="display:flex;align-items:center;gap:10px;">
+                                            <label class="checkbox-inline" style="margin:0;padding-top:0;"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgDep1Enabled" /> {{Actif}}</label>
+                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep1Time" style="width:110px;" />
                                         </div>
-                                        <div class="col-sm-3">
-                                            <label><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgDep2Enabled" /> {{Actif}}</label>
-                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep2Time" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-5 control-label">{{Départ 2 (Week-end)}}</label>
+                                        <div class="col-sm-7" style="display:flex;align-items:center;gap:10px;">
+                                            <label class="checkbox-inline" style="margin:0;padding-top:0;"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgDep2Enabled" /> {{Actif}}</label>
+                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep2Time" style="width:110px;" />
                                         </div>
                                     </div>
                                     <div class="form-group">
