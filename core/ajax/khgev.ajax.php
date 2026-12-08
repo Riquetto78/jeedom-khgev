@@ -50,6 +50,9 @@ try {
         } elseif ($profile === 'charge') {
             $res = $eq->applyChargeSettings();
             ajax::success($res);
+        } elseif ($profile === 'schedule') {
+            $res = $eq->applyScheduleSettings();
+            ajax::success($res);
         } else {
             throw new Exception(__('Profil inconnu', __FILE__));
         }

@@ -705,30 +705,32 @@ class khgev extends eqLogic
                 log::add(self::PLUGIN_ID, 'warning', 'V2L limit: ' . $e->getMessage());
             }
         }
-
-        if (intval($this->getConfiguration('cfgApplySchedule', 0)) === 1) {
-            $sched = [
-                'charging_enabled' => intval($this->getConfiguration('cfgSchedChargeEnabled', 0)) === 1,
-                'off_peak_charge_only' => intval($this->getConfiguration('cfgOffPeakOnly', 0)) === 1,
-                'off_peak_start' => (string)$this->getConfiguration('cfgOffPeakStart', '22:00'),
-                'off_peak_end' => (string)$this->getConfiguration('cfgOffPeakEnd', '06:00'),
-                'climate_enabled' => intval($this->getConfiguration('cfgSchedClimateEnabled', 0)) === 1,
-                'temperature' => floatval($this->getConfiguration('cfgSchedTemp', 21.0)),
-                'defrost' => intval($this->getConfiguration('cfgSchedDefrost', 0)) === 1,
-                'first_departure' => [
-                    'enabled' => intval($this->getConfiguration('cfgDep1Enabled', 0)) === 1,
-                    'time' => (string)$this->getConfiguration('cfgDep1Time', '07:30'),
-                    'days' => [1, 2, 3, 4, 5],
-                ],
-                'second_departure' => [
-                    'enabled' => intval($this->getConfiguration('cfgDep2Enabled', 0)) === 1,
-                    'time' => (string)$this->getConfiguration('cfgDep2Time', '18:00'),
-                    'days' => [0, 6],
-                ],
-            ];
-            self::callDaemon('/vehicles/' . $vin . '/charge/schedule', 'POST', $sched);
-        }
         return $res;
+    }
+
+    public function applyScheduleSettings(): array
+    {
+        $vin = urlencode($this->getLogicalId());
+        $sched = [
+            'charging_enabled' => intval($this->getConfiguration('cfgSchedChargeEnabled', 0)) === 1,
+            'off_peak_charge_only' => intval($this->getConfiguration('cfgOffPeakOnly', 0)) === 1,
+            'off_peak_start' => (string)$this->getConfiguration('cfgOffPeakStart', '22:00'),
+            'off_peak_end' => (string)$this->getConfiguration('cfgOffPeakEnd', '06:00'),
+            'climate_enabled' => intval($this->getConfiguration('cfgSchedClimateEnabled', 0)) === 1,
+            'temperature' => floatval($this->getConfiguration('cfgSchedTemp', 21.0)),
+            'defrost' => intval($this->getConfiguration('cfgSchedDefrost', 0)) === 1,
+            'first_departure' => [
+                'enabled' => intval($this->getConfiguration('cfgDep1Enabled', 0)) === 1,
+                'time' => (string)$this->getConfiguration('cfgDep1Time', '07:30'),
+                'days' => [1, 2, 3, 4, 5],
+            ],
+            'second_departure' => [
+                'enabled' => intval($this->getConfiguration('cfgDep2Enabled', 0)) === 1,
+                'time' => (string)$this->getConfiguration('cfgDep2Time', '18:00'),
+                'days' => [0, 6],
+            ],
+        ];
+        return self::callDaemon('/vehicles/' . $vin . '/charge/schedule', 'POST', $sched);
     }
 
     public function setLiveMode(bool $enabled): void

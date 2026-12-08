@@ -277,12 +277,12 @@ if (empty($vehicleImgs)) {
                     </div>
 
                     <div class="row">
-                        <!-- Bloc Charge & Programmation -->
+                        <!-- Bloc Charge (Limites & V2L) -->
                         <div class="col-md-6">
                             <div class="panel panel-success">
                                 <div class="panel-heading">
-                                    <h3 class="panel-title"><i class="fas fa-charging-station"></i> {{Charge & Programmation}}
-                                        <button type="button" class="btn btn-xs btn-default pull-right bt_khgev_apply_profile" data-profile="charge"><i class="fas fa-upload"></i> {{Appliquer à la voiture}}</button>
+                                    <h3 class="panel-title"><i class="fas fa-charging-station"></i> {{Charge (Limites & V2L)}}
+                                        <button type="button" class="btn btn-xs btn-default pull-right bt_khgev_apply_profile" data-profile="charge"><i class="fas fa-upload"></i> {{Appliquer}}</button>
                                     </h3>
                                 </div>
                                 <div class="panel-body">
@@ -302,11 +302,22 @@ if (empty($vehicleImgs)) {
                                         </div>
                                         <div class="col-sm-3"><input type="number" min="20" max="80" step="5" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="cfgV2lLimit" placeholder="20" /></div>
                                     </div>
-                                    <hr />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bloc Programmation -->
+                        <div class="col-md-6">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title"><i class="fas fa-calendar-alt"></i> {{Programmation (Heures creuses & Départs)}}
+                                        <button type="button" class="btn btn-xs btn-primary pull-right bt_khgev_apply_profile" data-profile="schedule"><i class="fas fa-upload"></i> {{Envoyer à la voiture}}</button>
+                                    </h3>
+                                </div>
+                                <div class="panel-body">
                                     <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Programmation charge / départ}}</label>
+                                        <label class="col-sm-5 control-label">{{Options de programmation}}</label>
                                         <div class="col-sm-7">
-                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgApplySchedule" />{{Envoyer la programmation}}</label>
                                             <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedChargeEnabled" />{{Charge programmée}}</label>
                                             <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgOffPeakOnly" />{{Heures creuses uniquement}}</label>
                                         </div>
@@ -327,10 +338,20 @@ if (empty($vehicleImgs)) {
                                             <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep2Time" />
                                         </div>
                                     </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-5 control-label">{{Clim au départ / Temp. / Dégivrage}}</label>
+                                        <div class="col-sm-7">
+                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedClimateEnabled" />{{Activer clim}}</label>
+                                            <input type="number" step="0.5" min="17" max="27" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgSchedTemp" placeholder="21" style="width:70px;display:inline-block;margin:0 6px;" />
+                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedDefrost" />{{Dégivrage}}</label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
+                    <div class="row">
                         <!-- Bloc Suivi LOA -->
                         <div class="col-md-6">
                             <div class="panel panel-info">
