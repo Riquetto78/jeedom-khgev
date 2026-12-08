@@ -148,17 +148,31 @@ if (empty($vehicleImgs)) {
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-3 control-label">{{Image du widget (v2)}}</label>
-                            <div class="col-sm-3">
-                                <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="vehicleImage">
+                            <label class="col-sm-3 control-label">{{Image (débranchée)}}</label>
+                            <div class="col-sm-4" style="display:flex;gap:6px;align-items:center;">
+                                <select id="sel_khgev_img_unplugged" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="vehicleImage">
                                     <?php foreach ($vehicleImgs as $imgFile) { ?>
                                         <option value="<?php echo htmlspecialchars($imgFile, ENT_QUOTES); ?>"><?php echo htmlspecialchars($imgFile); ?></option>
                                     <?php } ?>
                                 </select>
+                                <button type="button" class="btn btn-default btn-sm bt_khgev_upload_img" data-target="#sel_khgev_img_unplugged" title="{{Téléverser une image}}"><i class="fas fa-upload"></i> {{Téléverser}}</button>
                             </div>
                             <div class="col-sm-4">
                                 <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="widgetTemplate" checked />{{Utiliser le widget KHG EV}}</label>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">{{Image (branchée)}}</label>
+                            <div class="col-sm-4" style="display:flex;gap:6px;align-items:center;">
+                                <select id="sel_khgev_img_plugged" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="vehicleImagePlugged">
+                                    <option value="">{{Automatique (*_branchee / identique)}}</option>
+                                    <?php foreach ($vehicleImgs as $imgFile) { ?>
+                                        <option value="<?php echo htmlspecialchars($imgFile, ENT_QUOTES); ?>"><?php echo htmlspecialchars($imgFile); ?></option>
+                                    <?php } ?>
+                                </select>
+                                <button type="button" class="btn btn-default btn-sm bt_khgev_upload_img" data-target="#sel_khgev_img_plugged" title="{{Téléverser une image}}"><i class="fas fa-upload"></i> {{Téléverser}}</button>
+                            </div>
+                            <input type="file" id="in_khgev_img_upload" accept=".png,.jpg,.jpeg,.webp,.svg" style="display:none;" />
                         </div>
 
                         <legend><i class="fas fa-sync-alt"></i> {{Actualisation des données}}</legend>

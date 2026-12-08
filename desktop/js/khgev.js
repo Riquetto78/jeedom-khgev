@@ -84,3 +84,44 @@ $('.bt_khgev_apply_profile').off('click').on('click', function () {
         }
     });
 });
+
+var khgevUploadTarget = null;
+$('.bt_khgev_upload_img').off('click').on('click', function () {
+    khgevUploadTarget = $(this).data('target');
+    $('#in_khgev_img_upload').val('').trigger('click');
+});
+
+$('#in_khgev_img_upload').off('change').on('change', function () {
+    var file = this.files && this.files[0];
+    if (!file || !khgevUploadTarget) return;
+
+    var fd = new FormData();
+    fd.append('action', 'uploadImage');
+    fd.append('file', file);
+
+    $.ajax({
+        type: 'POST',
+        url: 'plugins/khgev/core/ajax/khgev.ajax.php',
+        data: fd,
+        processData: false,
+        contentType: false,
+        dataType: 'json',
+        success: function (resp) {
+            if (!resp || resp.state !== 'ok' || !resp.result || !resp.result.filename) {
+                $('#div_alert').showAlert({ message: (resp && resp.result) ? resp.result : '{{Erreur lors du téléversement}}', level: 'danger' });
+                return;
+            }
+            var fn = resp.result.filename;
+            ['#sel_khgev_img_unplugged', '#sel_khgev_img_plugged'].forEach(function (sel) {
+                if ($(sel + ' option[value="' + fn + '"]').length === 0) {
+                    $(sel).append($('<option>', { value: fn, text: fn }));
+                }
+            });
+            $(khgevUploadTarget).val(fn);
+            $('#div_alert').showAlert({ message: '{{Image téléversée : }} ' + fn + '. {{Pensez à sauvegarder l\'équipement.}}', level: 'success' });
+        },
+        error: function () {
+            $('#div_alert').showAlert({ message: '{{Erreur réseau lors du téléversement}}', level: 'danger' });
+        }
+    });
+});

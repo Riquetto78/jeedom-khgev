@@ -58,6 +58,67 @@ try {
         }
     }
 
+    if ($action === 'uploadImage') {
+        if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
+            throw new Exception(__('Aucun fichier reçu ou erreur d\'envoi', __FILE__));
+        }
+        if ($_FILES['file']['size'] > 10 * 1024 * 1024) {
+            throw new Exception(__('Fichier trop volumineux (max 10 Mo)', __FILE__));
+        }
+        $origName = basename((string)$_FILES['file']['name']);
+        $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+        $allowed = ['png', 'jpg', 'jpeg', 'webp', 'svg'];
+        if (!in_array($ext, $allowed, true)) {
+            throw new Exception(__('Format non supporté (autorisés : png, jpg, webp, svg)', __FILE__));
+        }
+        $base = preg_replace('/[^a-zA-Z0-9_-]/', '_', pathinfo($origName, PATHINFO_FILENAME));
+        $base = trim((string)$base, '_') ?: 'vehicle';
+        $targetDir = realpath(__DIR__ . '/../../data/img/vehicles');
+        if (!$targetDir || !is_dir($targetDir)) {
+            throw new Exception(__('Répertoire images introuvable', __FILE__));
+        }
+        $tmpPath = $_FILES['file']['tmp_name'];
+
+        // Redimensionnement automatique (max 640px) si GD disponible pour les images matricielles
+        if ($ext !== 'svg' && function_exists('imagecreatefromstring') && function_exists('getimagesize')) {
+            $raw = file_get_contents($tmpPath);
+            $srcImg = $raw !== false ? @imagecreatefromstring($raw) : false;
+            if ($srcImg !== false) {
+                $w = imagesx($srcImg);
+                $h = imagesy($srcImg);
+                if ($w > 640) {
+                    $newW = 640;
+                    $newH = max(1, intval(round($h * (640 / $w))));
+                    $dstImg = imagecreatetruecolor($newW, $newH);
+                    imagealphablending($dstImg, false);
+                    imagesavealpha($dstImg, true);
+                    $trans = imagecolorallocatealpha($dstImg, 0, 0, 0, 127);
+                    imagefilledrectangle($dstImg, 0, 0, $newW, $newH, $trans);
+                    imagecopyresampled($dstImg, $srcImg, 0, 0, 0, 0, $newW, $newH, $w, $h);
+                    imagedestroy($srcImg);
+                    $srcImg = $dstImg;
+                } else {
+                    imagealphablending($srcImg, false);
+                    imagesavealpha($srcImg, true);
+                }
+                $safeName = $base . '.png';
+                $destPath = $targetDir . '/' . $safeName;
+                imagepng($srcImg, $destPath, 6);
+                imagedestroy($srcImg);
+                @chmod($destPath, 0644);
+                ajax::success(['filename' => $safeName]);
+            }
+        }
+
+        $safeName = $base . '.' . $ext;
+        $destPath = $targetDir . '/' . $safeName;
+        if (!move_uploaded_file($tmpPath, $destPath)) {
+            throw new Exception(__('Impossible d\'enregistrer l\'image', __FILE__));
+        }
+        @chmod($destPath, 0644);
+        ajax::success(['filename' => $safeName]);
+    }
+
     throw new Exception(__('Aucune méthode correspondante à : ', __FILE__) . $action);
 } catch (Exception $e) {
     ajax::error(displayException($e), $e->getCode());

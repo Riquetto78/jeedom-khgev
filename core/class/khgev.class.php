@@ -815,12 +815,18 @@ class khgev extends eqLogic
             $replace['#action_' . $act . '_id#'] = is_object($cmd) ? $cmd->getId() : '';
         }
 
-        $img = (string)$this->getConfiguration('vehicleImage', 'ev4_bleu_fusion.png');
-        if ($img === '' || $img === 'generic_ev.svg' || $img === 'Kia-EV4-earth-gls.avif' || $img === 'Kia-EV4-earth-gls.png') {
+        $img = basename((string)$this->getConfiguration('vehicleImage', 'ev4_bleu_fusion.png'));
+        if ($img === '' || $img === 'Kia-EV4-earth-gls.avif' || $img === 'Kia-EV4-earth-gls.png') {
             $img = 'ev4_bleu_fusion.png';
         }
-        $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . basename($img);
-        $imgPlugged = ($img === 'ev4_bleu_fusion.png') ? 'ev4_bleu_fusion_branchee.png' : basename($img);
+        $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $img;
+
+        $imgPlugged = basename((string)$this->getConfiguration('vehicleImagePlugged', ''));
+        if ($imgPlugged === '') {
+            $autoPlugged = pathinfo($img, PATHINFO_FILENAME) . '_branchee.' . pathinfo($img, PATHINFO_EXTENSION);
+            $autoPath = __DIR__ . '/../../data/img/vehicles/' . $autoPlugged;
+            $imgPlugged = file_exists($autoPath) ? $autoPlugged : $img;
+        }
         $replace['#vehicle_image_plugged#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $imgPlugged;
         $replace['#loa_enabled#'] = intval($this->getConfiguration('loaEnabled', 0));
         $replace['#vehicle_model#'] = (string)$this->getConfiguration('vehicleModel', $this->getName());
