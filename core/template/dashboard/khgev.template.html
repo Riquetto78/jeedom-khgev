@@ -99,7 +99,9 @@
       .text(locked ? 'Verrouillée' : 'Ouverte');
 
     var $plugBadge = $el.find('.khgev_plug_badge');
-    if (plugged) {
+    if (charging) {
+      $plugBadge.css('visibility', 'visible').removeClass('info warn').addClass('ok').text('En charge');
+    } else if (plugged) {
       $plugBadge.css('visibility', 'visible').removeClass('ok warn').addClass('info').text('Branchée');
     } else {
       $plugBadge.css('visibility', 'hidden').removeClass('ok warn info').text('Branchée');
