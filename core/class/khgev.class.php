@@ -742,7 +742,7 @@ class khgev extends eqLogic
         $this->setConfiguration('updateForceFrequency', '0');
         $this->setConfiguration('updateLiveModeFrequency', '3');
         $this->setConfiguration('widgetTemplate', 1);
-        $this->setConfiguration('vehicleImage', 'Kia-EV4-earth-gls.png');
+        $this->setConfiguration('vehicleImage', 'ev4_bleu_fusion.png');
         $this->setConfiguration('winterTemp', 22);
         $this->setConfiguration('winterDuration', 10);
         $this->setConfiguration('winterDefrost', 1);
@@ -811,11 +811,13 @@ class khgev extends eqLogic
             $replace['#action_' . $act . '_id#'] = is_object($cmd) ? $cmd->getId() : '';
         }
 
-        $img = (string)$this->getConfiguration('vehicleImage', 'Kia-EV4-earth-gls.png');
-        if ($img === '' || $img === 'generic_ev.svg' || $img === 'Kia-EV4-earth-gls.avif') {
-            $img = 'Kia-EV4-earth-gls.png';
+        $img = (string)$this->getConfiguration('vehicleImage', 'ev4_bleu_fusion.png');
+        if ($img === '' || $img === 'generic_ev.svg' || $img === 'Kia-EV4-earth-gls.avif' || $img === 'Kia-EV4-earth-gls.png') {
+            $img = 'ev4_bleu_fusion.png';
         }
         $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . basename($img);
+        $imgPlugged = ($img === 'ev4_bleu_fusion.png') ? 'ev4_bleu_fusion_branchee.png' : basename($img);
+        $replace['#vehicle_image_plugged#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $imgPlugged;
         $replace['#loa_enabled#'] = intval($this->getConfiguration('loaEnabled', 0));
         $replace['#vehicle_model#'] = (string)$this->getConfiguration('vehicleModel', $this->getName());
 

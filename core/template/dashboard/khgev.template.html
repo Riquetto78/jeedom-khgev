@@ -17,7 +17,7 @@
 
   <div class="khgev-main">
     <div class="khgev-car-box">
-      <img src="#vehicle_image#" alt="#vehicle_model#" />
+      <img class="khgev_car_img" src="#vehicle_image#" alt="#vehicle_model#" />
       <div class="khgev-bat-bar" title="Batterie HV #batteryChargeHV#%">
         <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
       </div>
@@ -94,6 +94,8 @@
       .toggleClass('ok', charging)
       .toggleClass('info', plugged && !charging)
       .text(charging ? 'En charge' : (plugged ? 'Branchée' : 'Débranchée'));
+
+    $el.find('.khgev_car_img').attr('src', plugged ? '#vehicle_image_plugged#' : '#vehicle_image#');
 
     $el.find('.khgev_clim_val').text(climActive ? ('ON (' + ('#temperatureSetpoint#' || '--') + '°C)') : 'OFF');
 
