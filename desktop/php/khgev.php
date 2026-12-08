@@ -27,7 +27,7 @@ $vehicleImgs = [];
 $imgDir = __DIR__ . '/../../data/img/vehicles';
 if (is_dir($imgDir)) {
     foreach (scandir($imgDir) as $f) {
-        if ($f !== '.' && $f !== '..' && preg_match('/\.(svg|png|jpe?g|webp)$/i', $f)) {
+        if ($f !== '.' && $f !== '..' && preg_match('/\.(svg|png|jpe?g|webp|avif)$/i', $f)) {
             $vehicleImgs[] = $f;
         }
     }
