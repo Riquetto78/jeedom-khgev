@@ -26,10 +26,10 @@
   font-weight: 600;
   background: rgba(128,128,128,0.2);
 }
-.khgev-badge.ok { background: #16a34a; color: #fff; }
-.khgev-badge.warn { background: #dc2626; color: #fff; }
-.khgev-badge.bordeaux { background: #800020; color: #fff; }
-.khgev-badge.info { background: #0284c7; color: #fff; }
+.khgev-badge.ok { background: #16a34a !important; color: #ffffff !important; font-weight: 700 !important; }
+.khgev-badge.warn { background: #dc2626 !important; color: #ffffff !important; font-weight: 700 !important; }
+.khgev-badge.bordeaux { background: #800020 !important; color: #ffffff !important; font-weight: 700 !important; }
+.khgev-badge.info { background: #0284c7 !important; color: #ffffff !important; font-weight: 700 !important; }
 .khgev_alerts_row i {
   color: rgba(160, 160, 160, 0.42);
   font-size: 13px;

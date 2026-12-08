@@ -1,5 +1,5 @@
 <div class="eqLogic eqLogic-widget allowResize #custom_layout# #eqLogic_class# #class# #category#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width:#width#;height:#height#;#style#">
-  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css?v=3" />
+  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css?v=4" />
   <div class="widget-name" style="text-align:center;">
     <span style="color:#background-color#" title="#alert_name#"><i class='#alert_icon#'></i></span>
     <span class="cmd refresh pull-right cursor" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></span>
@@ -100,9 +100,9 @@
 
     var $plugBadge = $el.find('.khgev_plug_badge');
     if (plugged) {
-      $plugBadge.show().removeClass('ok warn').addClass('info').text('Branchée');
+      $plugBadge.css('visibility', 'visible').removeClass('ok warn').addClass('info').text('Branchée');
     } else {
-      $plugBadge.hide();
+      $plugBadge.css('visibility', 'hidden').removeClass('ok warn info').text('Branchée');
     }
 
     $el.find('.khgev_car_img').attr('src', plugged ? '#vehicle_image_plugged#' : '#vehicle_image#');
