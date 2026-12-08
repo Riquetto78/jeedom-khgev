@@ -170,7 +170,7 @@ if (empty($vehicleImgs)) {
                                     <span class="input-group-addon">min</span>
                                 </div>
                             </div>
-                            <span class="help-block col-sm-6">{{0 pour désactiver. Défaut : 15 min (recommandé pour ne pas fatiguer la batterie 12V).}}</span>
+                            <span class="help-block col-sm-6">{{0 pour désactiver. Défaut : 15 min (pas de sollicitation de la batterie 12V).}}</span>
                         </div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label">{{Fréquence réveil véhicule}}</label>
