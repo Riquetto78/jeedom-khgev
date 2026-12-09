@@ -50,7 +50,7 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
   - `%` batterie HV et énergie restante (`kWh`).
   - Puissance & heure estimée de fin de charge<sup>\*</sup> :
     - **En cours de charge** (`charging = 1`) : puissance instantanée en `kW` et heure estimée de fin (`Fin HHhMM*`).
-    - **À l'arrêt** (`charging = 0`) : vitesse de la dernière charge AC mémorisée et heure estimée de fin (`Fin ~HHhMM*`) sur borne AC pour atteindre la **Limite AC<sup>\*</sup>** configurée.
+    - **À l'arrêt** (`charging = 0`) : vitesse de la dernière charge AC mémorisée (l'heure de fin n'est affichée que lorsque la voiture est en charge).
   - **SoH** (état de santé de la batterie en `%`).
 - **Tuile Alertes** : 5 pictogrammes (ouvrants, pression pneus, lave-glace, liquide de frein, pile clé), grisés quand OK et orange en cas d'alerte.
 - **Barre de répartition énergétique** : pourcentages *Conduite*, *Clim*, *Électronique* et *Entretien batterie* du dernier jour enregistré.
