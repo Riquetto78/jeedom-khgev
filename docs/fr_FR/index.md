@@ -48,9 +48,7 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 - **Badges en haut** : état du verrouillage (`Verrouillée` / `Ouverte`), badge prise (`En charge` vert / `Branchée` bleu / masqué si débranchée), et badge **LOA** (vert si OK, rouge bordeaux si dépassement du seuil `± %`).
 - **Sous la barre batterie verte** (animée pendant la charge) :
   - `%` batterie HV et énergie restante (`kWh`).
-  - Puissance & heure estimée de fin de charge<sup>\*</sup> :
-    - **En cours de charge** (`charging = 1`) : puissance instantanée en `kW` et heure estimée de fin (`Fin HHhMM*`).
-    - **À l'arrêt** (`charging = 0`) : vitesse de la dernière charge AC mémorisée (l'heure de fin n'est affichée que lorsque la voiture est en charge).
+  - Puissance & heure estimée de fin de charge<sup>\*</sup> (affichées uniquement lorsque `charging = 1`) : puissance instantanée en `kW` et heure estimée de fin (`Fin HHhMM*`). Masquée à l'arrêt.
   - **SoH** (état de santé de la batterie en `%`).
 - **Tuile Alertes** : 5 pictogrammes (ouvrants, pression pneus, lave-glace, liquide de frein, pile clé), grisés quand OK et orange en cas d'alerte.
 - **Barre de répartition énergétique** : pourcentages *Conduite*, *Clim*, *Électronique* et *Entretien batterie* du dernier jour enregistré.
