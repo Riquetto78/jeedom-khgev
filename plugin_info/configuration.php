@@ -92,7 +92,9 @@ $hasCachedToken = file_exists('/tmp/jeedom/khgev/cci_bundle.json');
             <label class="col-lg-4 control-label">{{Quota max de réveils véhicule / jour}}</label>
             <div class="col-lg-2">
                 <input class="configKey form-control" data-l1key="force_daily_limit" type="number" min="1" max="50" placeholder="10" />
-                <div class="help-block">{{Protège la batterie 12V et les quotas API (défaut : 10/jour).}}</div>
+            </div>
+            <div class="col-lg-6">
+                <span class="help-block" style="margin:6px 0 0;white-space:nowrap;">{{Protège la batterie 12V et les quotas API (défaut : 10/jour).}}</span>
             </div>
         </div>
     </fieldset>
