@@ -1,5 +1,9 @@
 # Changelog — KHG EV (`khgev`)
 
+## v1.0.1 (2026-12-09)
+- Widget Dashboard : image du véhicule doublée (`290px`) avec barre de charge proportionnelle (`20px`) et largeur minimale adaptée (`512px`).
+- Widgets Dashboard & Mobile : la ligne puissance / heure estimée de fin de charge n'est désormais affichée que lorsque le véhicule est en charge (`charging = 1`).
+
 ## v1.0.0 (2026-12-08)
 - Création initiale complète du plugin **KHG EV** (Kia / Hyundai / Genesis) basé sur Python 3 (`hyundai-kia-connect-api`) et authentification OneApp/CCI Europe.
 - Démon Python isolé (`venv` via `packages.json` `post-install`) avec sécurité renforcée des identifiants et protection anti-quota (`509`/`429`).
