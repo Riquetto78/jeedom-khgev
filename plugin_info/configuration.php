@@ -70,9 +70,6 @@ $hasCachedToken = file_exists('/tmp/jeedom/khgev/cci_bundle.json');
                         <span class="label label-default">{{Non testé}}</span>
                     <?php } ?>
                 </span>
-                <div class="help-block" style="margin-top:6px;">
-                    {{En Europe (Kia / Hyundai), l'authentification utilise le flux OneApp/CCI avec renouvellement automatique des jetons.}}
-                </div>
             </div>
         </div>
         <div class="form-group" id="khgev_language_group">
