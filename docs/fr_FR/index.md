@@ -1,19 +1,19 @@
 # Documentation — Plugin Jeedom **KHG EV** (`khgev`)
 
-Le plugin **KHG EV** permet de superviser et piloter les véhicules électriques et hybrides rechargeables **Kia**, **Hyundai** et **Genesis** dans Jeedom (v4.4 / v4.6+), grâce à un démon Python isolé utilisant [`hyundai-kia-connect-api`](https://github.com/Hyundai-Kia-Connect/hyundai_kia_connect_api) et l'authentification **OneApp / CCI Europe** (compatible CCS2 / ccNC : Kia EV3, EV4, EV6, EV9, Hyundai Ioniq 5/6, etc.).
+Le plugin **KHG EV** permet de superviser et piloter les véhicules électriques et hybrides rechargeables **Kia**, **Hyundai** et **Genesis** dans Jeedom (v4.4 / v4.6+). Compatible CCS2 / ccNC : Kia EV3, EV4, EV6, EV9, Hyundai Ioniq 5/6, etc.
 
 ---
 
 ## 1. Installation & Configuration du plugin
 
-1. Installer le plugin depuis le Market Jeedom ou via archive ZIP.
-2. Lancer **Installation des dépendances** (crée un environnement Python `venv` isolé dans `resources/venv/`, compatible Debian 12 PEP 668).
+1. Installer le plugin depuis le Market Jeedom
+2. Lancer **Installation des dépendances** 
 3. Dans la configuration du plugin (**Plugins → Communication → KHG EV**) :
    - **Région** : `Europe` (`EU`), `USA` (`US`) ou `Canada` (`CA`).
    - **Marque** : `Kia`, `Hyundai` ou `Genesis`.
    - **Email du compte connecté**, **Mot de passe** et **Code PIN**.
    - Cliquer sur **Tester et enregistrer la connexion** puis **Sauvegarder**.
-   - **Port du démon Python** : `8095` par défaut (modifiable si besoin).
+   - **Port du démon Python** : `8095` par défaut (plage `1024–65535`). À modifier uniquement en cas de conflit de port avec un autre plugin ou service sur la machine Jeedom.
    - **Quota max de réveils véhicule / jour** : `10` par défaut (protège la batterie 12V et les quotas API Kia/Hyundai).
 4. Démarrer le démon **Local**.
 
@@ -40,18 +40,6 @@ Panneau ordonné par fonction :
 
 ### Onglet « Mode live »
 Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario ou un raccourci smartphone (ex. connexion Bluetooth voiture) pour accélérer temporairement les remontées pendant un trajet.
-
----
-
-## 3. Lecture du Widget
-
-- **Badges en haut** : état du verrouillage (`Verrouillée` / `Ouverte`), badge prise (`En charge` vert / `Branchée` bleu / masqué si débranchée), et badge **LOA** (vert si OK, rouge bordeaux si dépassement du seuil `± %`).
-- **Sous la barre batterie verte** (animée pendant la charge) :
-  - `%` batterie HV et énergie restante (`kWh`).
-  - Puissance & heure estimée de fin de charge<sup>\*</sup> (affichées uniquement lorsque `charging = 1`) : puissance instantanée en `kW` et heure estimée de fin (`Fin HHhMM*`). Masquée à l'arrêt.
-  - **SoH** (état de santé de la batterie en `%`).
-- **Tuile Alertes** : 5 pictogrammes (ouvrants, pression pneus, lave-glace, liquide de frein, pile clé), grisés quand OK et orange en cas d'alerte.
-- **Barre de répartition énergétique** : pourcentages *Conduite*, *Clim*, *Électronique* et *Entretien batterie* du dernier jour enregistré.
 
 ---
 
@@ -134,11 +122,3 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 | `setChargeLimitAC` / `DC` / `setV2lLimit` | définir limite AC / DC / V2L | `slider` (%) | Modifie les limites de charge AC/DC (`50–100 %`) ou V2L (`20–80 %`). |
 | `hazardLights` | allumer feux de détresse | `other` | Fait clignoter les feux de détresse (repérage). |
 | `liveStart` / `liveStop` | activer / désactiver mode live | `other` | Active ou coupe l'actualisation rapide pendant les trajets. |
-
----
-
-## 5. Exemple de scénario Jeedom (Alerte LOA)
-
-- **Déclencheur** : `#[Véhicule][EV4][LOA alerte]# == 1`
-- **Action** : envoyer une notification (Telegram, Mail, Push, etc.) avec le message :
-  `#[Véhicule][EV4][LOA message alerte]# (Projection : #[Véhicule][EV4][LOA projection fin contrat]# km)`
