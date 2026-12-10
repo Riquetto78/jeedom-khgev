@@ -1,4 +1,9 @@
 resources/venv/
+resources/*.png
+resources/*.jpg
+resources/*.jpeg
+resources/*.avif
+resources/*.webp
 __pycache__/
 *.py[cod]
 *.log
