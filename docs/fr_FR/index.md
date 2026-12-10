@@ -76,7 +76,9 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 | `estimatedPortableChargeDuration` | durée charge prise | `numeric` (min) | Temps estimé sur prise domestique jusqu'à la limite AC. |
 | `chargePortOpen` | trappe de charge ouverte | `binary` | État d'ouverture de la trappe de charge. |
 | `firstDepartureEnabled` / `secondDepartureEnabled` | départ 1 / 2 actif | `binary` | Indique si les départs programmés sont activés. |
+| `firstDepartureTime` / `secondDepartureTime` | heure départ 1 / 2 | `string` (`HH:MM`) | Horaires des départs programmés lus depuis le véhicule. |
 | `offPeakEnabled` | heures creuses actives | `binary` | Indique si la charge en heures creuses est activée. |
+| `offPeakStartTime` / `offPeakEndTime` | début / fin heures creuses | `string` (`HH:MM`) | Plage horaire d'heures creuses configurée dans le véhicule. |
 
 ### Conduite, Consommation & Répartition (%)
 | LogicalId | Nom Jeedom | Type / Unité | Description succincte |
