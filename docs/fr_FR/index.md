@@ -122,3 +122,9 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 | `setChargeLimitAC` / `DC` / `setV2lLimit` | définir limite AC / DC / V2L | `slider` (%) | Modifie les limites de charge AC/DC (`50–100 %`) ou V2L (`20–80 %`). |
 | `hazardLights` | allumer feux de détresse | `other` | Fait clignoter les feux de détresse (repérage). |
 | `liveStart` / `liveStop` | activer / désactiver mode live | `other` | Active ou coupe l'actualisation rapide pendant les trajets. |
+
+---
+
+## À propos du développement
+
+Le code de ce plugin est généré par IA sous la supervision de l'auteur.
