@@ -66,21 +66,35 @@ $('.bt_khgev_apply_profile').off('click').on('click', function () {
         $('#div_alert').showAlert({ message: '{{Veuillez d\'abord sauvegarder l\'équipement.}}', level: 'warning' });
         return;
     }
-    $.ajax({
-        type: 'POST',
-        url: 'plugins/khgev/core/ajax/khgev.ajax.php',
-        dataType: 'json',
-        data: {
-            action: 'applyProfile',
-            eqLogic_id: eqId,
-            profile: profile
-        },
-        success: function (data) {
-            if (data.state !== 'ok') {
-                $('#div_alert').showAlert({ message: data.result, level: 'danger' });
-                return;
+    var sendProfile = function () {
+        $.ajax({
+            type: 'POST',
+            url: 'plugins/khgev/core/ajax/khgev.ajax.php',
+            dataType: 'json',
+            data: {
+                action: 'applyProfile',
+                eqLogic_id: eqId,
+                profile: profile
+            },
+            success: function (data) {
+                if (data.state !== 'ok') {
+                    $('#div_alert').showAlert({ message: data.result, level: 'danger' });
+                    return;
+                }
+                $('#div_alert').showAlert({ message: '{{Commande envoyée au véhicule avec succès.}}', level: 'success' });
             }
-            $('#div_alert').showAlert({ message: '{{Commande envoyée au véhicule avec succès.}}', level: 'success' });
+        });
+    };
+    var eqData = $('.eqLogic').getValues('.eqLogicAttr');
+    jeedom.eqLogic.save({
+        type: eqType,
+        eqLogics: eqData,
+        error: function (error) {
+            $('#div_alert').showAlert({ message: error.message, level: 'danger' });
+        },
+        success: function () {
+            modifyWithoutSave = false;
+            sendProfile();
         }
     });
 });

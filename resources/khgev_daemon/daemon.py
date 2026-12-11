@@ -223,7 +223,8 @@ class DaemonService:
 
     async def get_vehicles(self) -> list[dict[str, Any]]:
         def _do(vm: VehicleManager) -> list[dict[str, Any]]:
-            vm.initialize_vehicles()
+            if not vm.vehicles:
+                vm.initialize_vehicles()
             return [serialize_vehicle_summary(v) for v in vm.vehicles.values()]
 
         async with self.lock:

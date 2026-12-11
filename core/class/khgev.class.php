@@ -757,7 +757,15 @@ class khgev extends eqLogic
                 'days' => [0, 6],
             ],
         ];
-        return self::callDaemon('/vehicles/' . $vin . '/charge/schedule', 'POST', $sched);
+        $res = self::callDaemon('/vehicles/' . $vin . '/charge/schedule', 'POST', $sched);
+        $this->updateInfoCommand('firstDepartureEnabled', __('départ 1 actif', __FILE__), 'binary', $sched['first_departure']['enabled'] ? 1 : 0, false, true);
+        $this->updateInfoCommand('firstDepartureTime', __('heure départ 1', __FILE__), 'string', $sched['first_departure']['time'], false, true);
+        $this->updateInfoCommand('secondDepartureEnabled', __('départ 2 actif', __FILE__), 'binary', $sched['second_departure']['enabled'] ? 1 : 0, false, true);
+        $this->updateInfoCommand('secondDepartureTime', __('heure départ 2', __FILE__), 'string', $sched['second_departure']['time'], false, true);
+        $this->updateInfoCommand('offPeakEnabled', __('heures creuses actives', __FILE__), 'binary', $sched['off_peak_charge_only'] ? 1 : 0, false, true);
+        $this->updateInfoCommand('offPeakStartTime', __('début heures creuses', __FILE__), 'string', $sched['off_peak_start'], false, true);
+        $this->updateInfoCommand('offPeakEndTime', __('fin heures creuses', __FILE__), 'string', $sched['off_peak_end'], false, true);
+        return $res;
     }
 
     public function setLiveMode(bool $enabled): void
