@@ -66,35 +66,25 @@ $('.bt_khgev_apply_profile').off('click').on('click', function () {
         $('#div_alert').showAlert({ message: '{{Veuillez d\'abord sauvegarder l\'équipement.}}', level: 'warning' });
         return;
     }
-    var sendProfile = function () {
-        $.ajax({
-            type: 'POST',
-            url: 'plugins/khgev/core/ajax/khgev.ajax.php',
-            dataType: 'json',
-            data: {
-                action: 'applyProfile',
-                eqLogic_id: eqId,
-                profile: profile
-            },
-            success: function (data) {
-                if (data.state !== 'ok') {
-                    $('#div_alert').showAlert({ message: data.result, level: 'danger' });
-                    return;
-                }
-                $('#div_alert').showAlert({ message: '{{Commande envoyée au véhicule avec succès.}}', level: 'success' });
-            }
-        });
-    };
-    var eqData = $('.eqLogic').getValues('.eqLogicAttr');
-    jeedom.eqLogic.save({
-        type: eqType,
-        eqLogics: eqData,
-        error: function (error) {
-            $('#div_alert').showAlert({ message: error.message, level: 'danger' });
+    var eqValues = $('.eqLogic').getValues('.eqLogicAttr');
+    var cfg = (eqValues && eqValues[0] && eqValues[0].configuration) ? eqValues[0].configuration : {};
+    $.ajax({
+        type: 'POST',
+        url: 'plugins/khgev/core/ajax/khgev.ajax.php',
+        dataType: 'json',
+        data: {
+            action: 'applyProfile',
+            eqLogic_id: eqId,
+            profile: profile,
+            config: JSON.stringify(cfg)
         },
-        success: function () {
+        success: function (data) {
+            if (data.state !== 'ok') {
+                $('#div_alert').showAlert({ message: data.result, level: 'danger' });
+                return;
+            }
             modifyWithoutSave = false;
-            sendProfile();
+            $('#div_alert').showAlert({ message: '{{Commande envoyée au véhicule avec succès.}}', level: 'success' });
         }
     });
 });

@@ -44,6 +44,16 @@ try {
         if (!is_object($eq) || $eq->getEqType_name() !== 'khgev') {
             throw new Exception(__('Équipement introuvable', __FILE__));
         }
+        $cfgJson = init('config');
+        if ($cfgJson) {
+            $cfgArr = json_decode($cfgJson, true);
+            if (is_array($cfgArr)) {
+                foreach ($cfgArr as $k => $v) {
+                    $eq->setConfiguration($k, $v);
+                }
+                $eq->save(true);
+            }
+        }
         if ($profile === 'winter' || $profile === 'summer') {
             $res = $eq->startClimateProfile($profile);
             ajax::success($res);
