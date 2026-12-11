@@ -40,6 +40,20 @@ def _to_iso(val: Any) -> str | None:
     return str(val)
 
 
+def _ccs2_hm(hour: Any, minute: Any) -> str | None:
+    """Format CCS2 integer (Hour, Min) pair as HH:MM."""
+    if hour is None or minute is None:
+        return None
+    try:
+        h = int(hour)
+        m = int(minute)
+    except (TypeError, ValueError):
+        return None
+    if 0 <= h <= 23 and 0 <= m <= 59:
+        return f"{h:02d}:{m:02d}"
+    return None
+
+
 def _compute_breakdown(
     driving_wh: float,
     climate_wh: float,
@@ -168,6 +182,32 @@ def serialize_vehicle_state(v: Any) -> dict[str, Any]:
     lat = _round_num(getattr(v, "location_latitude", None), 6)
     lon = _round_num(getattr(v, "location_longitude", None), 6)
 
+    # CCS2 fallback: hyundai_kia_connect_api leaves Reservation times as TODO
+    res = _nested_get(raw_data, "Green", "Reservation") or {}
+    dep = res.get("Departure") or {}
+    sched1 = dep.get("Schedule1") or {}
+    sched2 = dep.get("Schedule2") or {}
+    off_peak = res.get("OffPeakTime") or {}
+
+    first_dep_time = _to_iso(getattr(v, "ev_first_departure_time", None)) or _ccs2_hm(
+        sched1.get("Hour"), sched1.get("Min")
+    )
+    second_dep_time = _to_iso(getattr(v, "ev_second_departure_time", None)) or _ccs2_hm(
+        sched2.get("Hour"), sched2.get("Min")
+    )
+    off_peak_enabled = _to_bool(getattr(v, "ev_off_peak_charge_only_enabled", None))
+    if off_peak_enabled is None and off_peak.get("Mode") is not None:
+        try:
+            off_peak_enabled = int(off_peak.get("Mode")) > 0
+        except (TypeError, ValueError):
+            off_peak_enabled = None
+    off_peak_start = _to_iso(getattr(v, "ev_off_peak_start_time", None)) or _ccs2_hm(
+        off_peak.get("StartHour"), off_peak.get("StartMin")
+    )
+    off_peak_end = _to_iso(getattr(v, "ev_off_peak_end_time", None)) or _ccs2_hm(
+        off_peak.get("EndHour"), off_peak.get("EndMin")
+    )
+
     return {
         "meta": serialize_vehicle_summary(v),
         "battery": {
@@ -211,20 +251,14 @@ def serialize_vehicle_state(v: Any) -> dict[str, Any]:
             "first_departure_enabled": _to_bool(
                 getattr(v, "ev_first_departure_enabled", None)
             ),
-            "first_departure_time": _to_iso(
-                getattr(v, "ev_first_departure_time", None)
-            ),
+            "first_departure_time": first_dep_time,
             "second_departure_enabled": _to_bool(
                 getattr(v, "ev_second_departure_enabled", None)
             ),
-            "second_departure_time": _to_iso(
-                getattr(v, "ev_second_departure_time", None)
-            ),
-            "off_peak_enabled": _to_bool(
-                getattr(v, "ev_off_peak_charge_only_enabled", None)
-            ),
-            "off_peak_start": _to_iso(getattr(v, "ev_off_peak_start_time", None)),
-            "off_peak_end": _to_iso(getattr(v, "ev_off_peak_end_time", None)),
+            "second_departure_time": second_dep_time,
+            "off_peak_enabled": off_peak_enabled,
+            "off_peak_start": off_peak_start,
+            "off_peak_end": off_peak_end,
         },
         "driving": {
             "odometer": _round_num(getattr(v, "odometer", None), 1),
