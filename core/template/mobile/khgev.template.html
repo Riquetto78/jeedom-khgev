@@ -1,5 +1,5 @@
 <div class="eqLogic eqLogic-widget #class# #category#" data-eqLogic_id="#id#" data-eqType="#eqType#" data-version="#version#" data-eqLogic_uid="#uid#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="#style#">
-  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css?v=4" />
+  <link rel="stylesheet" href="plugins/khgev/data/css/khgev.template.css?v=6" />
   <span class="cmd refresh pull-right cursor" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></span>
   <center>
     <span class="widget-name">
@@ -12,11 +12,12 @@
       <span class="khgev-badge">#batteryChargeHV#%</span>
       <span class="khgev-badge">#rangeEV# km</span>
     </div>
+  <div class="khgev_sched_row" style="font-size:11px;margin-top:2px;text-align:center;opacity:0.9;white-space:nowrap;display:none;"></div>
   <div class="khgev-bat-bar">
     <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
   </div>
   <div class="khgev_chg_row" style="font-size:11px;margin-top:3px;text-align:center;white-space:nowrap;display:none;">
-    <i class="fas fa-bolt"></i> <span class="khgev_chg_pwr">--</span> · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">--</span><sup>*</sup>
+    <i class="fas fa-bolt"></i> <span class="khgev_chg_pwr">--</span><span class="khgev_chg_dur_wrap"> · <i class="fas fa-clock"></i> <span class="khgev_chg_dur">--</span><sup>*</sup></span>
   </div>
   <div style="font-size:11px;margin-top:2px;text-align:center;">
     SoH : <strong>#batterySoH#%</strong>
@@ -45,6 +46,7 @@
       return (hh < 10 ? '0' : '') + hh + 'h' + (mm < 10 ? '0' : '') + mm;
     }
     var charging = Number('#charging#') === 1;
+    var plugged = Number('#pluged#') === 1;
     $el.find('.khgev-bat-fill').toggleClass('charging', charging);
     var realPwr = Number('#realTimePowerKw#');
     var curDur = Number('#estimatedCurrentChargeDuration#');
@@ -52,9 +54,37 @@
     if (charging) {
       $el.find('.khgev_chg_pwr').text((!isNaN(realPwr) ? realPwr : 0) + ' kW');
       $el.find('.khgev_chg_dur').text(!isNaN(curDur) ? ('Fin ' + fmtEndTime(curDur)) : '--');
+      $el.find('.khgev_chg_dur_wrap').show();
+      $el.find('.khgev_chg_row').show();
+    } else if (plugged) {
+      $el.find('.khgev_chg_pwr').text((!isNaN(realPwr) ? realPwr : 0) + ' kW');
+      $el.find('.khgev_chg_dur_wrap').hide();
       $el.find('.khgev_chg_row').show();
     } else {
       $el.find('.khgev_chg_row').hide();
+    }
+
+    var offPeakOn = Number('#offPeakEnabled#') === 1;
+    var offPeakStart = ('#offPeakStartTime#' || '').trim();
+    var offPeakEnd = ('#offPeakEndTime#' || '').trim();
+    var dep1On = Number('#firstDepartureEnabled#') === 1;
+    var dep1Time = ('#firstDepartureTime#' || '').trim();
+    var dep2On = Number('#secondDepartureEnabled#') === 1;
+    var dep2Time = ('#secondDepartureTime#' || '').trim();
+    var schedParts = [];
+    if (offPeakOn && offPeakStart && offPeakEnd) {
+      schedParts.push('<i class="fas fa-moon"></i> HC ' + offPeakStart + '–' + offPeakEnd);
+    }
+    var deps = [];
+    if (dep1On && dep1Time) deps.push(dep1Time);
+    if (dep2On && dep2Time) deps.push(dep2Time);
+    if (deps.length > 0) {
+      schedParts.push('<i class="fas fa-clock"></i> Départ ' + deps.join(' / '));
+    }
+    if (schedParts.length > 0) {
+      $el.find('.khgev_sched_row').html(schedParts.join(' · ')).show();
+    } else {
+      $el.find('.khgev_sched_row').hide();
     }
     $el.find('.cmd[data-cmd_id]').off('click').on('click', function () {
       var cid = $(this).data('cmd_id');

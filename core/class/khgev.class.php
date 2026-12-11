@@ -821,6 +821,8 @@ class khgev extends eqLogic
             'batteryChargeHV', 'batteryRemainKwh', 'batteryCapacityKwh', 'batterySoH', 'batteryCharge12v',
             'charging', 'pluged', 'realTimePowerKw', 'lastAcChargePowerKw', 'chargeLimitAC', 'chargeLimitDC',
             'estimatedCurrentChargeDuration', 'estimatedStationChargeDuration', 'odometer', 'rangeEV', 'totalRange',
+            'firstDepartureEnabled', 'firstDepartureTime', 'secondDepartureEnabled', 'secondDepartureTime',
+            'offPeakEnabled', 'offPeakStartTime', 'offPeakEndTime',
             'powerConsumption30d', 'consumptionDrive', 'consumptionAfterCharge', 'consumptionAccumulated',
             'energyLastPctDriving', 'energyLastPctClimate', 'energyLastPctElectronics', 'energyLastPctBatteryCare',
             'climateActive', 'temperatureSetpoint', 'defrost', 'steeringwheelHeat',
