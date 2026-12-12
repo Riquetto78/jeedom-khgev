@@ -12,7 +12,7 @@
       <span class="khgev-badge">#batteryChargeHV#%</span>
       <span class="khgev-badge">#rangeEV# km</span>
     </div>
-  <div class="khgev_sched_row" style="font-size:11px;margin-top:2px;text-align:center;opacity:0.9;white-space:nowrap;display:none;"></div>
+  <div class="khgev_sched_row" style="font-size:11px;margin-top:2px;text-align:center;opacity:0.92;line-height:1.35;display:none;"></div>
   <div class="khgev-bat-bar">
     <div class="khgev-bat-fill" style="width:#batteryChargeHV#%;"></div>
   </div>
@@ -48,16 +48,17 @@
     var charging = Number('#charging#') === 1;
     var plugged = Number('#pluged#') === 1;
     $el.find('.khgev-bat-fill').toggleClass('charging', charging);
-    var realPwr = Number('#realTimePowerKw#');
+    var lastAcPwr = Number('#lastAcChargePowerKw#');
     var curDur = Number('#estimatedCurrentChargeDuration#');
+    var dispPwr = (!isNaN(lastAcPwr) && lastAcPwr > 0) ? (lastAcPwr + ' kW') : '--';
 
     if (charging) {
-      $el.find('.khgev_chg_pwr').text((!isNaN(realPwr) ? realPwr : 0) + ' kW');
+      $el.find('.khgev_chg_pwr').text(dispPwr);
       $el.find('.khgev_chg_dur').text(!isNaN(curDur) ? ('Fin ' + fmtEndTime(curDur)) : '--');
       $el.find('.khgev_chg_dur_wrap').show();
       $el.find('.khgev_chg_row').show();
     } else if (plugged) {
-      $el.find('.khgev_chg_pwr').text((!isNaN(realPwr) ? realPwr : 0) + ' kW');
+      $el.find('.khgev_chg_pwr').text(dispPwr);
       $el.find('.khgev_chg_dur_wrap').hide();
       $el.find('.khgev_chg_row').show();
     } else {
@@ -69,17 +70,19 @@
     var offPeakEnd = ('#offPeakEndTime#' || '').trim();
     var dep1On = Number('#firstDepartureEnabled#') === 1;
     var dep1Time = ('#firstDepartureTime#' || '').trim();
+    var dep1Days = ('#firstDepartureDays#' || '').trim();
     var dep2On = Number('#secondDepartureEnabled#') === 1;
     var dep2Time = ('#secondDepartureTime#' || '').trim();
+    var dep2Days = ('#secondDepartureDays#' || '').trim();
     var schedParts = [];
     if (offPeakOn && offPeakStart && offPeakEnd) {
-      schedParts.push('<i class="fas fa-moon"></i> HC ' + offPeakStart + '–' + offPeakEnd);
+      schedParts.push('<i class="fas fa-moon" style="color:#f59e0b;"></i> HC ' + offPeakStart + '–' + offPeakEnd);
     }
     var deps = [];
-    if (dep1On && dep1Time) deps.push(dep1Time);
-    if (dep2On && dep2Time) deps.push(dep2Time);
+    if (dep1On && dep1Time) deps.push(dep1Time + (dep1Days ? ' (' + dep1Days + ')' : ''));
+    if (dep2On && dep2Time) deps.push(dep2Time + (dep2Days ? ' (' + dep2Days + ')' : ''));
     if (deps.length > 0) {
-      schedParts.push('<i class="fas fa-clock"></i> Départ ' + deps.join(' / '));
+      schedParts.push('<i class="fas fa-clock"></i> Clim ' + deps.join(' / '));
     }
     if (schedParts.length > 0) {
       $el.find('.khgev_sched_row').html(schedParts.join(' · ')).show();

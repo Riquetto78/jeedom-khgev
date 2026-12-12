@@ -301,6 +301,58 @@ class khgev extends eqLogic
             } catch (Exception $e) {
                 log::add(self::PLUGIN_ID, 'warning', $car->getHumanName() . ' : ' . $e->getMessage());
             }
+
+            try {
+                $car->checkJeedomChargeSchedules();
+            } catch (Exception $e) {
+                log::add(self::PLUGIN_ID, 'warning', $car->getHumanName() . ' (programmation charge) : ' . $e->getMessage());
+            }
+        }
+    }
+
+    public function checkJeedomChargeSchedules(): void
+    {
+        $vin = $this->getLogicalId();
+        if (!$vin) {
+            return;
+        }
+        $nowHM = date('H:i');
+        $todayKey = date('Y-m-d') . ' ' . $nowHM;
+        $plugCmd = $this->getCmd('info', 'pluged');
+        $isPlugged = !is_object($plugCmd) || intval($plugCmd->execCmd()) === 1;
+
+        for ($i = 1; $i <= 2; $i++) {
+            if (intval($this->getConfiguration('cfgJeedomSched' . $i . 'Enabled', 0)) !== 1) {
+                continue;
+            }
+            $start = trim((string)$this->getConfiguration('cfgJeedomSched' . $i . 'Start', ''));
+            $end = trim((string)$this->getConfiguration('cfgJeedomSched' . $i . 'End', ''));
+
+            if ($start !== '' && $start === $nowHM) {
+                $cKey = 'khgev::sched::' . $this->getId() . '::' . $i . '::start';
+                if ((string)cache::byKey($cKey)->getValue('') !== $todayKey) {
+                    cache::set($cKey, $todayKey, 120);
+                    if (!$isPlugged) {
+                        log::add(self::PLUGIN_ID, 'info', $this->getHumanName() . " : Plage {$i} ({$start}) démarrage ignoré (véhicule non branché)");
+                    } else {
+                        self::callDaemon('/vehicles/' . urlencode($vin) . '/charge/start', 'POST');
+                        log::add(self::PLUGIN_ID, 'info', $this->getHumanName() . " : Plage {$i} démarrage de charge envoyé ({$start})");
+                    }
+                }
+            }
+
+            if ($end !== '' && $end === $nowHM) {
+                $cKey = 'khgev::sched::' . $this->getId() . '::' . $i . '::stop';
+                if ((string)cache::byKey($cKey)->getValue('') !== $todayKey) {
+                    cache::set($cKey, $todayKey, 120);
+                    if (!$isPlugged) {
+                        log::add(self::PLUGIN_ID, 'info', $this->getHumanName() . " : Plage {$i} ({$end}) arrêt ignoré (véhicule non branché)");
+                    } else {
+                        self::callDaemon('/vehicles/' . urlencode($vin) . '/charge/stop', 'POST');
+                        log::add(self::PLUGIN_ID, 'info', $this->getHumanName() . " : Plage {$i} arrêt de charge envoyé ({$end})");
+                    }
+                }
+            }
         }
     }
 
@@ -538,34 +590,13 @@ class khgev extends eqLogic
         $this->updateInfoCommand('chargePortOpen', __('trappe de charge ouverte', __FILE__), 'binary', $chg['charge_port_open'] ?? null, false, $force);
         $this->updateInfoCommand('firstDepartureEnabled', __('départ 1 actif', __FILE__), 'binary', $chg['first_departure_enabled'] ?? null, false, $force);
         $this->updateInfoCommand('firstDepartureTime', __('heure départ 1', __FILE__), 'string', $chg['first_departure_time'] ?? null, false, $force);
+        $this->updateInfoCommand('firstDepartureDays', __('jours départ 1', __FILE__), 'string', $chg['first_departure_days'] ?? null, false, $force);
         $this->updateInfoCommand('secondDepartureEnabled', __('départ 2 actif', __FILE__), 'binary', $chg['second_departure_enabled'] ?? null, false, $force);
         $this->updateInfoCommand('secondDepartureTime', __('heure départ 2', __FILE__), 'string', $chg['second_departure_time'] ?? null, false, $force);
+        $this->updateInfoCommand('secondDepartureDays', __('jours départ 2', __FILE__), 'string', $chg['second_departure_days'] ?? null, false, $force);
         $this->updateInfoCommand('offPeakEnabled', __('heures creuses actives', __FILE__), 'binary', $chg['off_peak_enabled'] ?? null, false, $force);
         $this->updateInfoCommand('offPeakStartTime', __('début heures creuses', __FILE__), 'string', $chg['off_peak_start'] ?? null, false, $force);
         $this->updateInfoCommand('offPeakEndTime', __('fin heures creuses', __FILE__), 'string', $chg['off_peak_end'] ?? null, false, $force);
-
-        // Pré-remplissage des champs de programmation depuis la voiture s'ils sont encore vides
-        $schedPrefill = [
-            'cfgOffPeakStart' => $chg['off_peak_start'] ?? null,
-            'cfgOffPeakEnd' => $chg['off_peak_end'] ?? null,
-            'cfgDep1Time' => $chg['first_departure_time'] ?? null,
-            'cfgDep2Time' => $chg['second_departure_time'] ?? null,
-        ];
-        foreach ($schedPrefill as $cfgKey => $val) {
-            if ($val !== null && $val !== '' && $this->getConfiguration($cfgKey, '') === '') {
-                $this->setConfiguration($cfgKey, (string)$val);
-            }
-        }
-        $schedBoolPrefill = [
-            'cfgOffPeakOnly' => $chg['off_peak_enabled'] ?? null,
-            'cfgDep1Enabled' => $chg['first_departure_enabled'] ?? null,
-            'cfgDep2Enabled' => $chg['second_departure_enabled'] ?? null,
-        ];
-        foreach ($schedBoolPrefill as $cfgKey => $val) {
-            if ($val !== null && $this->getConfiguration($cfgKey, '') === '') {
-                $this->setConfiguration($cfgKey, $val ? 1 : 0);
-            }
-        }
 
         $vAcLimitCmd = $this->updateInfoCommand('chargeLimitAC', __('limite charge AC', __FILE__), 'numeric', $chg['limit_ac'] ?? null, false, $force, '%');
         $vDcLimitCmd = $this->updateInfoCommand('chargeLimitDC', __('limite charge DC', __FILE__), 'numeric', $chg['limit_dc'] ?? null, false, $force, '%');
@@ -821,7 +852,8 @@ class khgev extends eqLogic
             'batteryChargeHV', 'batteryRemainKwh', 'batteryCapacityKwh', 'batterySoH', 'batteryCharge12v',
             'charging', 'pluged', 'realTimePowerKw', 'lastAcChargePowerKw', 'chargeLimitAC', 'chargeLimitDC',
             'estimatedCurrentChargeDuration', 'estimatedStationChargeDuration', 'odometer', 'rangeEV', 'totalRange',
-            'firstDepartureEnabled', 'firstDepartureTime', 'secondDepartureEnabled', 'secondDepartureTime',
+            'firstDepartureEnabled', 'firstDepartureTime', 'firstDepartureDays',
+            'secondDepartureEnabled', 'secondDepartureTime', 'secondDepartureDays',
             'offPeakEnabled', 'offPeakStartTime', 'offPeakEndTime',
             'powerConsumption30d', 'consumptionDrive', 'consumptionAfterCharge', 'consumptionAccumulated',
             'energyLastPctDriving', 'energyLastPctClimate', 'energyLastPctElectronics', 'energyLastPctBatteryCare',

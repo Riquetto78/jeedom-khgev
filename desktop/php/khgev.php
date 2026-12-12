@@ -320,50 +320,34 @@ if (empty($vehicleImgs)) {
                             </div>
                         </div>
 
-                        <!-- Bloc Programmation -->
+                        <!-- Bloc Programmation de charge (Jeedom) -->
                         <div class="col-md-6">
                             <div class="panel panel-default">
                                 <div class="panel-heading">
-                                    <h3 class="panel-title"><i class="fas fa-calendar-alt"></i> {{Programmation (Heures creuses & Départs)}}
-                                        <button type="button" class="btn btn-xs btn-primary pull-right bt_khgev_apply_profile" data-profile="schedule"><i class="fas fa-upload"></i> {{Envoyer à la voiture}}</button>
-                                    </h3>
+                                    <h3 class="panel-title"><i class="fas fa-calendar-alt"></i> {{Programmation de charge (Jeedom)}}</h3>
                                 </div>
                                 <div class="panel-body">
+                                    <div class="help-block" style="margin-top:0;margin-bottom:10px;font-size:11px;">
+                                        {{Indépendant de l'application mobile : Jeedom lance automatiquement la charge à l'heure de début (si le véhicule est branché) et l'arrête à l'heure de fin. Pensez à sauvegarder l'équipement.}}
+                                    </div>
                                     <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Options de programmation}}</label>
-                                        <div class="col-sm-7">
-                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedChargeEnabled" />{{Charge programmée}}</label>
-                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgOffPeakOnly" />{{Heures creuses uniquement}}</label>
-                                            <div class="help-block" style="margin-top:4px;margin-bottom:0;font-size:11px;">
-                                                {{« Heures creuses uniquement » : si coché, la voiture ne charge que dans la plage définie ; sinon elle privilégie cette plage mais peut démarrer plus tôt pour atteindre la limite à temps.}}
-                                            </div>
+                                        <label class="col-sm-3 control-label">{{Plage 1}}</label>
+                                        <div class="col-sm-9" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                            <label class="checkbox-inline" style="margin:0;padding-top:0;"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgJeedomSched1Enabled" /> {{Actif}}</label>
+                                            <span>{{Début}}</span>
+                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgJeedomSched1Start" style="width:105px;" />
+                                            <span>{{Fin}}</span>
+                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgJeedomSched1End" style="width:105px;" />
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Heures creuses (Début / Fin)}}</label>
-                                        <div class="col-sm-3"><input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgOffPeakStart" /></div>
-                                        <div class="col-sm-3"><input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgOffPeakEnd" /></div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Départ 1 (Semaine)}}</label>
-                                        <div class="col-sm-7" style="display:flex;align-items:center;gap:10px;">
-                                            <label class="checkbox-inline" style="margin:0;padding-top:0;"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgDep1Enabled" /> {{Actif}}</label>
-                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep1Time" style="width:110px;" />
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Départ 2 (Week-end)}}</label>
-                                        <div class="col-sm-7" style="display:flex;align-items:center;gap:10px;">
-                                            <label class="checkbox-inline" style="margin:0;padding-top:0;"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgDep2Enabled" /> {{Actif}}</label>
-                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgDep2Time" style="width:110px;" />
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="col-sm-5 control-label">{{Clim au départ / Temp. / Dégivrage}}</label>
-                                        <div class="col-sm-7">
-                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedClimateEnabled" />{{Activer clim}}</label>
-                                            <input type="number" step="0.5" min="17" max="27" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgSchedTemp" placeholder="21" style="width:70px;display:inline-block;margin:0 6px;" />
-                                            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgSchedDefrost" />{{Dégivrage}}</label>
+                                        <label class="col-sm-3 control-label">{{Plage 2}}</label>
+                                        <div class="col-sm-9" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                            <label class="checkbox-inline" style="margin:0;padding-top:0;"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="cfgJeedomSched2Enabled" /> {{Actif}}</label>
+                                            <span>{{Début}}</span>
+                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgJeedomSched2Start" style="width:105px;" />
+                                            <span>{{Fin}}</span>
+                                            <input type="time" class="eqLogicAttr form-control input-sm" data-l1key="configuration" data-l2key="cfgJeedomSched2End" style="width:105px;" />
                                         </div>
                                     </div>
                                 </div>

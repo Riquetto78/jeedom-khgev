@@ -54,6 +54,36 @@ def _ccs2_hm(hour: Any, minute: Any) -> str | None:
     return None
 
 
+_CCS2_DAYS = [
+    ("Mon", "Lun"),
+    ("Tue", "Mar"),
+    ("Wed", "Mer"),
+    ("Thu", "Jeu"),
+    ("Fri", "Ven"),
+    ("Sat", "Sam"),
+    ("Sun", "Dim"),
+]
+_IDX_DAYS = {1: "Lun", 2: "Mar", 3: "Mer", 4: "Jeu", 5: "Ven", 6: "Sam", 0: "Dim"}
+
+
+def _format_departure_days(idx_list: Any, ccs2_sched: dict[str, Any]) -> str | None:
+    """Return French short day names joined by '/' (e.g. 'Lun/Mer/Ven')."""
+    if isinstance(idx_list, list) and idx_list:
+        order = [1, 2, 3, 4, 5, 6, 0]
+        try:
+            s = {int(x) for x in idx_list}
+            labels = [_IDX_DAYS[d] for d in order if d in s]
+            if labels:
+                return "/".join(labels)
+        except (TypeError, ValueError):
+            pass
+    if isinstance(ccs2_sched, dict) and ccs2_sched:
+        labels = [fr for key, fr in _CCS2_DAYS if ccs2_sched.get(key)]
+        if labels:
+            return "/".join(labels)
+    return None
+
+
 def _compute_breakdown(
     driving_wh: float,
     climate_wh: float,
@@ -192,8 +222,14 @@ def serialize_vehicle_state(v: Any) -> dict[str, Any]:
     first_dep_time = _to_iso(getattr(v, "ev_first_departure_time", None)) or _ccs2_hm(
         sched1.get("Hour"), sched1.get("Min")
     )
+    first_dep_days = _format_departure_days(
+        getattr(v, "ev_first_departure_days", None), sched1
+    )
     second_dep_time = _to_iso(getattr(v, "ev_second_departure_time", None)) or _ccs2_hm(
         sched2.get("Hour"), sched2.get("Min")
+    )
+    second_dep_days = _format_departure_days(
+        getattr(v, "ev_second_departure_days", None), sched2
     )
     off_peak_enabled = _to_bool(getattr(v, "ev_off_peak_charge_only_enabled", None))
     if off_peak_enabled is None and off_peak.get("Mode") is not None:
@@ -252,10 +288,12 @@ def serialize_vehicle_state(v: Any) -> dict[str, Any]:
                 getattr(v, "ev_first_departure_enabled", None)
             ),
             "first_departure_time": first_dep_time,
+            "first_departure_days": first_dep_days,
             "second_departure_enabled": _to_bool(
                 getattr(v, "ev_second_departure_enabled", None)
             ),
             "second_departure_time": second_dep_time,
+            "second_departure_days": second_dep_days,
             "off_peak_enabled": off_peak_enabled,
             "off_peak_start": off_peak_start,
             "off_peak_end": off_peak_end,
