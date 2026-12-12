@@ -139,7 +139,8 @@ class DaemonService:
                     ),
                     pin=self.pin,
                 )
-                self.vm.initialize_vehicles()
+                if not self.vm.vehicles:
+                    self.vm.initialize_vehicles()
             elif not self.vm.vehicles:
                 self.vm.initialize_vehicles()
         else:
