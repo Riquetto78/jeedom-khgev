@@ -888,7 +888,9 @@ class khgev extends eqLogic
         if ($img === '' || $img === 'Kia-EV4-earth-gls.avif' || $img === 'Kia-EV4-earth-gls.png') {
             $img = 'ev4_bleu_fusion.png';
         }
-        $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $img;
+        $imgPath = __DIR__ . '/../../data/img/vehicles/' . $img;
+        $imgVer = file_exists($imgPath) ? ('?v=' . filemtime($imgPath)) : '';
+        $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $img . $imgVer;
 
         $imgPlugged = basename((string)$this->getConfiguration('vehicleImagePlugged', ''));
         if ($imgPlugged === '') {
@@ -896,7 +898,9 @@ class khgev extends eqLogic
             $autoPath = __DIR__ . '/../../data/img/vehicles/' . $autoPlugged;
             $imgPlugged = file_exists($autoPath) ? $autoPlugged : $img;
         }
-        $replace['#vehicle_image_plugged#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $imgPlugged;
+        $imgPluggedPath = __DIR__ . '/../../data/img/vehicles/' . $imgPlugged;
+        $imgPluggedVer = file_exists($imgPluggedPath) ? ('?v=' . filemtime($imgPluggedPath)) : '';
+        $replace['#vehicle_image_plugged#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $imgPlugged . $imgPluggedVer;
         $replace['#loa_enabled#'] = intval($this->getConfiguration('loaEnabled', 0));
         $replace['#vehicle_model#'] = (string)$this->getConfiguration('vehicleModel', $this->getName());
 
