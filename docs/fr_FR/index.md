@@ -35,15 +35,15 @@ Panneau ordonné par fonction :
 - **Profil Hiver** : température cible, durée, dégivrage pare-brise, lunette/rétros, volant chauffant, niveaux des 4 sièges (`0–3`). Sauvegarder puis cliquer sur **Lancer profil Hiver** (ou utiliser la commande action `startClimateWinter`).
 - **Profil Été** : température fraîche, durée, ventilation des 4 sièges. Sauvegarder puis cliquer sur **Lancer profil Été** (ou `startClimateSummer`).
 - **Charge (Limites & V2L)** : limites AC/DC (`50–100 %`), courant de charge AC (`100 %`, `90 %`, `60 %`), limite V2L (`20–80 %`) + bouton **Appliquer**.
-- **Programmation (Heures creuses & Départs)** : activation charge programmée, *Heures creuses uniquement* (ne charge que dans la plage définie si coché, sinon peut démarrer plus tôt pour atteindre la limite à temps), plages heures creuses, départs 1 & 2, climatisation au départ + bouton **Envoyer à la voiture**.
-- **Suivi LOA** : activation, dates début/fin de contrat, kilométrage initial, kilométrage maximum, seuil d'alerte (`± %`). Calculé localement à chaque mise à jour de l'odomètre (**0 appel API**).
+- **Programmation de charge (Jeedom)** : 2 plages horaires indépendantes de l'application mobile (`Plage 1` & `Plage 2` : case `Actif`, heure de début, heure de fin). Jeedom envoie automatiquement *Démarrer la charge* à l'heure de début (si le véhicule est branché) et *Arrêter la charge* à l'heure de fin.
+- **Suivi LOA** : activation, dates début/fin de contrat, kilométrage initial, kilométrage maximum, seuil d'alerte (`± %`). Calculé localement à chaque mise à jour de l'odomètre (**0 appel API**) et affiché sur le badge LOA du widget (`± %` et écart en `km`).
 
 ### Onglet « Mode live »
 Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario ou un raccourci smartphone (ex. connexion Bluetooth voiture) pour accélérer temporairement les remontées pendant un trajet.
 
 ---
 
-## 4. Référence des commandes Jeedom
+## 3. Référence des commandes Jeedom
 
 ### Batterie & Énergie
 | LogicalId | Nom Jeedom | Type / Unité | Description succincte |
@@ -76,7 +76,8 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 | `estimatedPortableChargeDuration` | durée charge prise | `numeric` (min) | Temps estimé sur prise domestique jusqu'à la limite AC. |
 | `chargePortOpen` | trappe de charge ouverte | `binary` | État d'ouverture de la trappe de charge. |
 | `firstDepartureEnabled` / `secondDepartureEnabled` | départ 1 / 2 actif | `binary` | Indique si les départs programmés sont activés. |
-| `firstDepartureTime` / `secondDepartureTime` | heure départ 1 / 2 | `string` (`HH:MM`) | Horaires des départs programmés lus depuis le véhicule. |
+| `firstDepartureTime` / `secondDepartureTime` | heure départ 1 / 2 | `string` (`HH:MM`) | Horaires des départs programmés (clim) lus depuis le véhicule. |
+| `firstDepartureDays` / `secondDepartureDays` | jours départ 1 / 2 | `string` | Jours actifs des départs programmés (ex. `Lun/Mer/Ven`). |
 | `offPeakEnabled` | heures creuses actives | `binary` | Indique si la charge en heures creuses est activée. |
 | `offPeakStartTime` / `offPeakEndTime` | début / fin heures creuses | `string` (`HH:MM`) | Plage horaire d'heures creuses configurée dans le véhicule. |
 
