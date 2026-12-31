@@ -77,6 +77,7 @@
     var loaEnabled = Number('#loa_enabled#') === 1;
     var loaAlert = Number('#loaAlert#') === 1;
     var loaDeltaPct = '#loaDeltaPct#';
+    var loaDeltaKm = '#loaDeltaKm#';
     var loaMsg = '#loaAlertMessage#';
 
     $el.find('.khgev_lock_badge')
@@ -164,11 +165,19 @@
 
     if (loaEnabled) {
       var $loa = $el.find('.khgev_loa_badge');
+      var loaTxt = 'LOA';
+      if (loaDeltaPct !== '') {
+        loaTxt += ' ' + (Number(loaDeltaPct) > 0 ? '+' : '') + loaDeltaPct + '%';
+      }
+      if (loaDeltaKm !== '' && !isNaN(Number(loaDeltaKm))) {
+        var kmVal = Math.round(Number(loaDeltaKm));
+        loaTxt += ' (' + (kmVal > 0 ? '+' : '') + kmVal + ' km)';
+      }
       $loa.show()
         .toggleClass('bordeaux', loaAlert)
         .toggleClass('ok', !loaAlert)
         .attr('title', loaMsg)
-        .text('LOA ' + (loaDeltaPct !== '' ? (Number(loaDeltaPct) > 0 ? '+' : '') + loaDeltaPct + '%' : ''));
+        .text(loaTxt);
     }
 
     if (!isNaN(lat) && !isNaN(lon) && (lat !== 0 || lon !== 0)) {
