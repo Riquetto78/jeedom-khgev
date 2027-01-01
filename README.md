@@ -1,5 +1,7 @@
 # KHG EV — Plugin Jeedom pour Kia, Hyundai & Genesis
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/riquet78)
+
 Plugin Jeedom **100 % Python 3 + PHP 8** basé sur [`hyundai-kia-connect-api`](https://github.com/Hyundai-Kia-Connect/hyundai_kia_connect_api) et l'authentification **OneApp / CCI Europe** (support natif des modèles **CCS2 / ccNC** : Kia EV3, EV4, EV6, EV9, Hyundai Ioniq 5/6, etc.).
 
 ## Fonctionnalités principales
@@ -17,6 +19,10 @@ Plugin Jeedom **100 % Python 3 + PHP 8** basé sur [`hyundai-kia-connect-api`](h
   - **Charge & Programmation** (limites AC/DC, courant AC, V2L, programmation heures creuses / départs).
   - **Suivi LOA** : calcul local du kilométrage théorique, écart en km et %, projection fin de contrat, drapeau binaire `loaAlert` (sur-utilisation **et** sous-utilisation) et `loaAlertMessage` exploitable en scénario Jeedom.
 - **Cohabitation** : fonctionne en parallèle d'autres plugins (port démon par défaut `8095`).
+
+## Soutenir le développement
+
+Ce plugin est gratuit et open-source. Si vous l'appréciez et souhaitez soutenir sa maintenance : [M'offrir un café sur Ko-fi](https://ko-fi.com/riquet78).
 
 ## Licence
 
